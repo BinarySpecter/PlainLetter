@@ -20,6 +20,17 @@ export const signupSchema = z.object({
     .min(8, "Password must be at least 8 characters.")
     .max(200, "Password is too long."),
   consent: z.boolean().optional(),
+  source: z
+    .string()
+    .optional()
+    .transform((value) => {
+      if (!value) return undefined;
+      const cleaned = value
+        .replace(/[\u0000-\u001f\u007f]/g, "")
+        .trim()
+        .slice(0, 80);
+      return cleaned || undefined;
+    }),
 });
 
 export const loginSchema = z.object({
@@ -48,6 +59,7 @@ export const userSchema = z.object({
   createdAt: z.string(),
   familyId: z.string(),
   role: z.enum(["owner", "member"]),
+  source: z.string().optional(),
   deletedAt: z.string().nullable().optional(),
 });
 

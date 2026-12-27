@@ -12,7 +12,7 @@
   <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=5">
-  <link rel="stylesheet" href="home.css?v=5">
+  <link rel="stylesheet" href="home.css?v=6">
   <link rel="stylesheet" href="motion.css?v=5">
   <noscript>
     <style>
@@ -32,12 +32,12 @@
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#how">How it works</a>
-        <a href="resources/index.html">Guides</a>
+        <a href="/resources">Guides</a>
         <a href="#sample">Sample</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a class="btn btn-primary btn-sm" href="#intake">Send a letter</a>
+      <a class="btn btn-primary btn-sm" href="/signup?next=/app/new&amp;source=home">Send a letter</a>
     </div>
   </header>
 
@@ -55,10 +55,10 @@
           <p class="hero-sub">Snap a bill or official notice. Get what it means, the deadline, and your next step, in your family's language.</p>
           <p class="hero-helps"><strong>Helps with:</strong> Tax notices, medical bills, insurance denials, USCIS, benefits, utilities.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="#intake">Send a letter</a>
+            <a class="btn btn-primary btn-lg" href="/signup?next=/app/new&amp;source=home">Send a letter</a>
             <a class="btn btn-secondary btn-lg" href="#how">See how it works</a>
           </div>
-          <p class="hero-fine">Free during beta. Email reply in 24 hours. No card needed.</p>
+          <p class="hero-fine">Free during beta. Plain summary by email in 24 hours. No card needed.</p>
           <p class="hero-anchor"><a href="#pricing">After beta: Free plan (2 letters/mo) or Family $9.99/mo, $59/yr.</a></p>
         </div>
 
@@ -212,7 +212,7 @@
           <li class="proof-item">Answers tied to your letter</li>
           <li class="proof-item">Deleted within 30 days</li>
           <li class="proof-item">Your family's language</li>
-          <li class="proof-item">No app. No password.</li>
+          <li class="proof-item">No app to install</li>
         </ul>
       </div>
     </section>
@@ -297,7 +297,7 @@
             <li>A plain summary by email</li>
             <li>Deadline, calendar file, next steps</li>
             <li>Summary in your family's language</li>
-            <li>Read aloud in 10+ languages</li>
+            <li>Read aloud in 8 languages</li>
             <li>Quotes from your letter</li>
             <li>Deleted within 30 days</li>
           </ul>
@@ -358,7 +358,7 @@
         </div>
 
         <div class="pricing-foot" data-reveal>
-          <a class="btn btn-primary" href="#intake">Send a letter</a>
+          <a class="btn btn-primary" href="/signup?next=/app/new&amp;source=home">Send a letter</a>
           <p class="pricing-note">No card today. Free during beta.</p>
         </div>
       </div>
@@ -382,11 +382,11 @@
           </details>
           <details>
             <summary>What languages do you support?</summary>
-            <p>Summaries and read-aloud in 10+ languages, including English, Spanish, Vietnamese, Chinese, Tagalog, Korean, Arabic, Hindi, and more. Ask about others.</p>
+            <p>Summaries and read-aloud in 8 languages: English, Spanish, Vietnamese, Chinese (Simplified), Tagalog, Korean, Arabic, and Hindi. The app also lists an option for another language.</p>
           </details>
           <details>
-            <summary>Do I need an app or password?</summary>
-            <p>No. Send a photo or PDF here. During beta, we email your plain-language summary within 24 hours. No card or password needed.</p>
+            <summary>Do I need to install an app?</summary>
+            <p>No. PlainLetter works in your browser. Create a free account, upload a photo or PDF, and we email your plain-language summary within 24 hours. No card needed during beta.</p>
           </details>
           <details>
             <summary>What if the letter is urgent?</summary>
@@ -396,110 +396,33 @@
       </div>
     </section>
 
-    <!-- INTAKE: coral-soft band with the existing beta form. -->
+    <!-- INTAKE: warm band with the start panel linking into the app. -->
     <section class="intake" id="intake" aria-labelledby="intake-title">
       <div class="container intake-grid">
         <div class="intake-copy" data-reveal>
           <h2 id="intake-title" class="h2">Send us your letter</h2>
-          <p>During beta, send a letter and get a plain-language summary by email within 24 hours. Free.</p>
+          <p>Create a free account, upload a photo or PDF of a bill or official notice, and get a plain-language summary by email within 24 hours. Free during beta.</p>
+          <ul class="intake-points">
+            <li>A plain-language summary, deadline, and next step</li>
+            <li>Letters deleted within 30 days, or sooner if you ask</li>
+            <li>Never used to train AI models</li>
+          </ul>
         </div>
 
-        <div class="form-card">
-          <form id="letterForm" action="#" method="post" enctype="multipart/form-data" novalidate>
-            <input type="hidden" name="_subject" value="New PlainLetter beta request">
-            <input type="hidden" name="source_page" id="sourcePage" value="">
-            <input type="hidden" name="source_channel" id="sourceChannel" value="">
-            <div class="hp-field" aria-hidden="true">
-              <label for="company">Leave this field empty</label>
-              <input id="company" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
-            </div>
-
-            <div class="field-row">
-              <div class="field">
-                <label for="name">Your name</label>
-                <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
-                <p class="field-error" id="name-error" hidden></p>
-              </div>
-              <div class="field">
-                <label for="email">Email</label>
-                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-error">
-                <p class="field-error" id="email-error" hidden></p>
-              </div>
-            </div>
-
-            <div class="field-row">
-              <div class="field">
-                <label for="whose">Whose letter is it?</label>
-                <select id="whose" name="whose" required>
-                  <option value="">Choose one</option>
-                  <option>My parent</option>
-                  <option>Myself</option>
-                  <option>Another family member</option>
-                </select>
-                <p class="field-error" id="whose-error" hidden></p>
-              </div>
-              <div class="field">
-                <label for="letterType">What kind of letter is it?</label>
-                <select id="letterType" name="letter_type" required>
-                  <option value="">Choose one</option>
-                  <option>Not sure</option>
-                  <option>Tax notice</option>
-                  <option>Medical bill or EOB</option>
-                  <option>Insurance denial</option>
-                  <option>Medicaid or benefits letter</option>
-                  <option>Immigration notice</option>
-                  <option>Utility, rent, or debt letter</option>
-                  <option>Something else</option>
-                </select>
-                <p class="field-error" id="letterType-error" hidden></p>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="language">What language should we use?</label>
-              <select id="language" name="language" required>
-                <option value="">Choose one</option>
-                <option>English</option>
-                <option>Spanish</option>
-                <option>Vietnamese</option>
-                <option>Chinese (Simplified)</option>
-                <option>Tagalog</option>
-                <option>Korean</option>
-                <option>Arabic</option>
-                <option>Hindi</option>
-                <option>Another language</option>
-              </select>
-              <p class="field-error" id="language-error" hidden></p>
-            </div>
-
-            <div class="field">
-              <label for="letterFile">Upload the letter</label>
-              <input id="letterFile" name="letter" type="file" accept="image/*,.pdf,application/pdf" required aria-describedby="file-help letterFile-error">
-              <p class="field-help" id="file-help">JPG, PNG, or PDF, up to 10 MB. Black out SSNs and full account numbers.</p>
-              <p class="field-error" id="letterFile-error" hidden></p>
-            </div>
-
-            <div class="field">
-              <label for="notes">Anything we should know? <span class="optional">Optional</span></label>
-              <textarea id="notes" name="notes" rows="3" placeholder="For example: I already paid part of it."></textarea>
-            </div>
-
-            <div class="field field-check">
-              <input id="consent" name="consent" type="checkbox" required aria-describedby="consent-error">
-              <label for="consent">I agree PlainLetter may use this letter for my summary. It is deleted within 30 days.</label>
-              <p class="field-error" id="consent-error" hidden></p>
-            </div>
-
-            <button class="btn btn-primary btn-block" type="submit">Send a letter</button>
-            <p class="form-meta">We reply by email within 24 hours. PlainLetter is not legal, medical, or tax advice.</p>
-            <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
-            <noscript><p class="form-meta">JavaScript is off, so this form will not send. Email your letter to letters@plainletter.app instead.</p></noscript>
-          </form>
-
-          <div class="form-success" id="formSuccess" hidden>
-            <h3>Got it. Your letter is in the queue.</h3>
-            <p>We will email your summary within 24 hours. Reply to that email if you remember something important.</p>
+        <div class="form-card start-card" data-reveal style="--i:1">
+          <h3 class="start-title">Start with a free account</h3>
+          <p class="start-text">Upload a photo or PDF, paste the text, or try a sample letter. Your summary, deadline, and next steps stay in one place for your family.</p>
+          <ol class="start-steps">
+            <li>Create your free account</li>
+            <li>Upload or paste your letter</li>
+            <li>Read your plain summary and save the deadline</li>
+          </ol>
+          <div class="start-actions">
+            <a class="btn btn-primary btn-lg btn-block" href="/signup?next=/app/new&amp;source=home">Send a letter</a>
+            <a class="start-login" href="/login">Log in</a>
           </div>
+          <p class="start-note">A free account is needed. No card during beta. Exploring first? Use the demo account on the <a href="/login">login page</a>.</p>
+          <p class="form-meta">We reply by email within 24 hours. PlainLetter is not legal, medical, or tax advice.</p>
         </div>
       </div>
     </section>
@@ -517,11 +440,12 @@
         </div>
         <nav class="foot-links" aria-label="Footer">
           <a href="#how">How it works</a>
-          <a href="resources/index.html">Guides</a>
+          <a href="/resources">Guides</a>
           <a href="#pricing">Pricing</a>
           <a href="#faq">FAQ</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="terms.html">Terms</a>
+          <a href="/login">Log in</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/terms.html">Terms</a>
         </nav>
       </div>
       <p class="foot-disclaimer">PlainLetter explains documents. It is not legal, medical, or tax advice. Always check the original letter before paying or mailing.</p>

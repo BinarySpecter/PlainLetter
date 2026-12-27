@@ -4,15 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy - PlainLetter</title>
+  <meta name="description" content="How PlainLetter handles your account, letters, summaries, deadlines, family workspace, and share links.">
   <meta name="robots" content="noindex">
-  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
   <style>
     @font-face { font-family: 'Instrument Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('fonts/instrument-sans-latin.woff2') format('woff2'); }
-    :root { color-scheme: light; --bg: #fbfaf7; --surface: #fffdfa; --ink: #26312b; --muted: #5f6b63; --line: #e8e1d5; --accent: #f2a184; --accent-ink: #3a1c12; --accent-deep: #a63d24; }
+    :root { color-scheme: light; --bg: #fbfaf7; --surface: #fffdfa; --bg-warm: #f6f1e8; --ink: #26312b; --muted: #5f6b63; --line: #e8e1d5; --accent: #f2a184; --accent-soft: #fdeee6; --accent-ink: #3a1c12; --accent-deep: #ae4429; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Instrument Sans', 'Avenir Next', 'Segoe UI', system-ui, sans-serif; font-size: 16px; line-height: 1.62; }
     .wrap { width: min(100% - 40px, 720px); margin: 0 auto; padding: 36px 0 64px; }
-    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--line); margin-bottom: 34px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--line); margin-bottom: 34px; flex-wrap: wrap; }
+    header nav { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14.5px; align-items: center; }
     a { color: var(--accent-deep); text-underline-offset: 3px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
     .mark { width: 28px; height: 28px; border-radius: 7px; display: block; flex: none; transform: rotate(-3deg); }
@@ -24,46 +26,67 @@
     ul { margin: 0 0 12px; padding-left: 20px; }
     li { margin-bottom: 6px; }
     strong { color: var(--ink); }
-    .note { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 22px 0; font-size: 14.5px; }
+    .note { background: var(--accent-soft); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 22px 0; font-size: 14.5px; }
+    .note strong { color: var(--accent-deep); }
     footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <a class="brand" href="index.html"><img class="mark" src="favicon.svg" width="28" height="28" alt="">PlainLetter</a>
-      <a href="index.html">Back to home</a>
+      <a class="brand" href="/"><img class="mark" src="/favicon.svg" width="28" height="28" alt="">PlainLetter</a>
+      <nav aria-label="Page links">
+        <a href="/">Back to home</a>
+        <a href="/login">Log in</a>
+      </nav>
     </header>
 
     <main>
       <h1>Privacy</h1>
-      <p class="updated">Last updated: December 2026. PlainLetter is in beta, and this policy will be updated before billing starts.</p>
+      <p class="updated">Last updated: December 2026. PlainLetter is in beta, and we will update this policy before paid plans start.</p>
 
       <div class="note">
-        <strong>The short version:</strong> we use your letter only to prepare your summary. We delete letters within 30 days, or sooner if you ask. We never sell your data or use your letter to train AI models.
+        <strong>The short version:</strong> we use your letter only to prepare your summary. We delete letters within 30 days, or sooner if you ask. We never sell your data or use your letters to train AI models.
       </div>
 
       <h2>What we collect</h2>
       <ul>
-        <li>Your name and email address, so we can send your summary.</li>
-        <li>The letter you upload (photo or PDF) and any notes you add.</li>
-        <li>Which language you asked for and what kind of letter it is.</li>
+        <li><strong>Account details:</strong> your name, email address, and a hashed password. We never store your password in plain text.</li>
+        <li><strong>Letters and uploads:</strong> the photo, PDF, or text you send, plus details you add such as whose letter it is, the letter type, and the summary language.</li>
+        <li><strong>Summaries and deadlines:</strong> the plain-language summary we prepare, quotes from your letter, deadlines, reminders, calendar details, and feedback you leave.</li>
+        <li><strong>Family workspace:</strong> family members you invite, pending and accepted invites, and share links you create.</li>
+        <li><strong>Messages and logs:</strong> summary, invite, reminder, and password reset emails, plus basic account and deletion logs needed to run the service.</li>
       </ul>
 
       <h2>How we use it</h2>
-      <p>We use your letter to prepare a plain-language summary for you. During beta, we use AI tools to prepare the summary. We do not use your letter, your name, or your email to train AI models or for advertising.</p>
+      <ul>
+        <li>Prepare your plain-language summary and show it in your family workspace.</li>
+        <li>Create deadlines, optional reminders, and calendar files from dates in your letter.</li>
+        <li>Email your summary, family invites, deadline reminders, and password reset links when those features are used.</li>
+        <li>Let family members you invite see the workspace, and let anyone with an active share link view that single shared summary.</li>
+        <li>Keep the service safe, prevent abuse, and honor deletion requests.</li>
+      </ul>
+      <p>We use AI tools to help prepare summaries. AI tools can make mistakes, so always check the original letter and confirm important details with the sender or a licensed professional.</p>
 
       <h2>Who can see it</h2>
-      <p>Only the PlainLetter operator and the service providers we use to run the beta (for example, an email provider and an AI provider under a business account with training turned off). We do not sell or rent your information to anyone.</p>
+      <ul>
+        <li>You and the members of your family workspace can see the letters, summaries, deadlines, and share links in that workspace.</li>
+        <li>Anyone with an active share link can see that single shared summary. Share links are visible to anyone who has the link until you revoke them or they expire.</li>
+        <li>Service providers who help us run PlainLetter: hosting and private storage (Vercel and Vercel Blob), an AI provider if one is configured, an email provider if one is configured, and Stripe when paid billing is enabled. We do not sell or rent your information to anyone.</li>
+      </ul>
 
       <h2>How long we keep it</h2>
-      <p>We delete uploaded letters and the summaries we create within 30 days after we reply, unless you ask us to delete them sooner. You can ask us to delete everything we hold about you at any time by emailing <a href="mailto:letters@plainletter.app">letters@plainletter.app</a>.</p>
+      <ul>
+        <li>We delete uploaded letters and the summaries, deadlines, and share links created from them within 30 days after you send them. You can delete a letter sooner from its summary page.</li>
+        <li>You can export your data and delete your account in Settings. Deleting your account removes your account and the family workspace data you own, including letters, summaries, deadlines, share links, and invites.</li>
+        <li>When a letter or account is deleted, we keep a deletion log entry with the date, type, and reason, without your letter content.</li>
+      </ul>
 
       <h2>What not to send</h2>
-      <p>Please black out Social Security numbers, full bank or card numbers, and any information you do not want to share. We do not need them to explain what a letter says.</p>
+      <p>Please black out Social Security numbers, full bank or card numbers, and any other information you do not want to share. We do not need them to explain what a letter says.</p>
 
-      <h2>Cookies and storage</h2>
-      <p>This site does not use advertising cookies or analytics trackers. Your browser may store a single local preference for light or dark mode.</p>
+      <h2>Cookies and browser storage</h2>
+      <p>We use a session cookie to keep you signed in, which is needed for the app to work. Your browser may store a local preference for light or dark mode and a small local value for the last landing page you visited. We do not use advertising cookies or analytics trackers.</p>
 
       <h2>Contact</h2>
       <p>Questions about privacy? Email <a href="mailto:letters@plainletter.app">letters@plainletter.app</a>.</p>

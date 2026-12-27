@@ -8,6 +8,7 @@ interface AuthFormProps {
   nextPath: string;
   demoEnabled: boolean;
   resetNotice?: boolean;
+  source?: string;
 }
 
 export function AuthForm({
@@ -15,6 +16,7 @@ export function AuthForm({
   nextPath,
   demoEnabled,
   resetNotice = false,
+  source,
 }: AuthFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -24,12 +26,11 @@ export function AuthForm({
   const [demoLoading, setDemoLoading] = useState(false);
 
   const isSignup = mode === "signup";
-  const altHref =
-    nextPath && nextPath !== "/app"
-      ? `${isSignup ? "/login" : "/signup"}?next=${encodeURIComponent(nextPath)}`
-      : isSignup
-        ? "/login"
-        : "/signup";
+  const altParams = new URLSearchParams();
+  if (nextPath && nextPath !== "/app") altParams.set("next", nextPath);
+  if (!isSignup && source) altParams.set("source", source);
+  const altQuery = altParams.toString();
+  const altHref = `${isSignup ? "/login" : "/signup"}${altQuery ? `?${altQuery}` : ""}`;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -37,7 +38,7 @@ export function AuthForm({
     setLoading(true);
     try {
       const payload = isSignup
-        ? { name, email, password }
+        ? { name, email, password, ...(source ? { source } : {}) }
         : { email, password };
       const response = await fetch(`/api/auth/${mode}`, {
         method: "POST",

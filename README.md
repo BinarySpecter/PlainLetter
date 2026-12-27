@@ -2,17 +2,29 @@
 
 **Snap a bill or official notice. Get what it means, the deadline, and your next step, in your family's language.**
 
-PlainLetter is a mobile-first web app for US family caregivers and immigrant families who receive confusing official mail: IRS notices, medical bills and EOBs, insurance denials, Medicaid and SNAP letters, USCIS notices, utility, rent, and debt letters.
+PlainLetter is a mobile-first Next.js app for US family caregivers and immigrant or limited-English households who receive confusing official mail: IRS notices, medical bills and EOBs, insurance denials, Medicaid and SNAP letters, USCIS notices, utility and rent letters, and debt collection letters.
 
-This repo started as the **phase 0 validation and launch starter kit**. The 14-day plan is a concierge test: a live landing page, manual letter reviews done by you, and a clear go/no-go gate. App PRs are now underway alongside that validation work, and the full product app lives at the repo root.
+The product application lives at the repository root. The static marketing site in `landing/` is the source of truth for the public landing page and guides, is copied into `public/` at dev and build time, and is wired to the real app at `/signup`, `/login`, and `/app`.
 
 ---
 
-## Product app (under construction)
+## What PlainLetter does
 
-The product foundation is a Next.js 15 App Router app at the repo root, alongside the untouched static landing site in `landing/`. It includes accounts, sessions, a family workspace shell, a storage abstraction with local JSON and private Vercel Blob drivers, plan limits, auth API routes, and placeholder pages for upcoming features.
+The end-to-end flow is built and merged:
 
-### Local setup
+1. **Create an account or try the demo.** Sign up with name, email, and password, or use the one-click demo account from `/login` when demo mode is on. Signup creates a family workspace and starts a 30 day session. Landing CTAs link to `/signup?next=/app/new&source=<slug>` and signup stores the optional source attribution (up to 80 sanitized characters).
+2. **Send a letter.** From `/app/new`, upload a PDF or image (up to 10 MB), paste the letter text (up to 60,000 characters), or try a sample IRS CP2000 notice, hospital bill, or USCIS RFE. The app enforces plan limits before saving the letter.
+3. **Get a plain summary with source quotes.** The pipeline extracts text, runs the configured AI provider (or the deterministic demo analyzer when no AI key is set), verifies every quote, amount, and deadline against the letter text, and saves a structured summary. The summary view shows the short answer, what it means, money, deadline, next steps, documents needed, warnings, rights or options, source quotes, uncertainties, confidence, read-aloud controls, and feedback buttons.
+4. **Track deadlines and reminders.** A deadline from the summary is saved to `/app/deadlines`, where family members can add, edit, complete, or delete deadlines and download an `.ics` calendar file. The reminders cron sends three day, one day, and due day emails and marks each reminder as sent.
+5. **Share with family or by link.** The family owner can invite members by email from `/app/family`. Members see the workspace's letters, deadlines, and summaries. Any member can create a 30 day share link for a single summary; anyone with the link can view the shared summary without signing in, and links can be revoked at any time.
+6. **Choose a plan.** Beta mode is free. After beta, the Free plan includes 2 letters per month, 1 family member, and English or Spanish summaries. Family is $9.99 per month or $59 per year with unlimited letters, up to 5 family members, all supported languages, reminders, calendar files, and shared summaries. Stripe Checkout and the customer portal are used when Stripe keys are configured; otherwise demo billing switches plans directly.
+7. **Delete on a schedule.** Every letter gets a `deleteAt` date 30 days after upload. The cleanup cron deletes expired letters, uploads, summaries, deadlines, and share links and logs a `DeletionEvent`. Users can delete a letter sooner from its summary page, export their data in Settings, and delete their account with password and confirmation in Settings.
+
+---
+
+## Quick start
+
+Requires Node.js 20 or newer (tested on Node 24) and npm.
 
 ```bash
 npm install
@@ -20,167 +32,227 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The landing page is served at `/`, and the app starts at `/login` and `/app`. With the default demo mode on, use "Try the demo account" on the login page. The local JSON store writes to `.data/` by default. All external services (AI, billing, email) have demo fallbacks, so no API keys are required to run locally.
+Open [http://localhost:3000](http://localhost:3000).
+
+- Landing page: `/`
+- Guides: `/resources`
+- Login: `/login` (use "Try the demo account" when demo mode is on)
+- Signup: `/signup`
+- App dashboard: `/app`
+- Send a letter: `/app/new`
+- Deadlines: `/app/deadlines`
+- Family: `/app/family`
+- Billing: `/app/billing`
+- Settings: `/app/settings`
+- Demo email outbox: `/app/outbox` (when demo mode is on)
+- Public share page: `/share/<token>`
+- Family invite page: `/invite/<token>`
+
+No API keys are required to run locally. By default the app stores JSON documents and uploads under `.data/` (`PL_DATA_DIR`), uses the deterministic demo analyzer for text, PDFs, and samples, simulates plan changes in demo billing, and logs email to the outbox instead of sending it.
 
 ### Scripts
 
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Syncs `landing/` into `public/` and starts Next.js on port 3000. |
-| `npm run build` | Syncs the landing site and builds the production app. |
+| `npm run build` | Syncs `landing/`, builds the production app, and type checks pages. |
 | `npm start` | Serves the production build on port 3000. |
 | `npm run typecheck` | Runs TypeScript with `tsc --noEmit`. |
-| `npm test` | Runs the Vitest suites in `tests/`. |
-| `npm run sync:landing` | Copies `landing/` to `public/` and renames `index.html` to `home.html`. |
+| `npm test` | Runs all Vitest unit and route suites in `tests/`. |
+| `npm run test:e2e` | Runs the end-to-end user journey against a running server (`BASE_URL`, optional `CRON_SECRET`). |
+| `npm run sync:landing` | Copies `landing/` into `public/` and renames `index.html` to `home.html`. |
 
-Do not edit `public/` by hand. It is generated and gitignored. Edit `landing/` for public marketing pages or `app/` for product pages.
+Do not edit `public/` by hand. It is generated and gitignored. Edit `landing/` for public marketing pages or `app/`, `components/`, and `lib/` for product code.
 
-See [docs/APP_ARCHITECTURE.md](docs/APP_ARCHITECTURE.md) for the full architecture, data model, store and auth contracts, planned routes, env vars, privacy rules, and deployment notes.
+### Tests and local verification
 
----
-
-## What is in this repo
-
-```
-plainletter/
-  landing/                     Static site root (HTML, CSS, JS, self-hosted font, photos)
-    index.html                 Concise motion-led landing: split hero, animated letter-to-summary demo, steps, family band, pricing, FAQ, intake
-    home.css                   Landing-only layout and component styles (loaded only by index.html)
-    motion.css, motion.js      Landing-only reveal, demo animation, and sticky how-it-works motion (reduced-motion and no-JS safe)
-    styles.css                 Shared light + dark tokens, base components, article and resources styles
-    app.js                     Tabs, theme toggle (light default), form validation and submit, source attribution
-    privacy.html, terms.html   Beta policy pages
-    resources/                 10 Priority 1 guides plus a resources index page
-      index.html               Guide index with internal links and CTA
-      explain-this-letter.html, medical-bill-explained.html, what-is-an-eob.html, ...
-    robots.txt, sitemap.xml    Crawl rules and sitemap for the site root
-    vercel.json                Vercel clean URLs and caching headers
-    fonts/, img/               Self-hosted assets
-  netlify.toml                 Netlify config (publishes landing/ with security headers)
-  NEXT_STEPS.md                Live phase 0 checklist and owner blockers
-  BRAND.md                     Brand guide: name, logo concept, usage, colors, typography, voice
-  brand/                       Brand assets: logo SVGs, brand board HTML/PNG, wordmark
-  prompts/
-    letter-analysis.md         Manual analysis prompt, JSON schema, QA checklist, email template
-  validation/
-    manual-workflow.md         14-day concierge test: steps, metrics, go/kill criteria
-    outreach-scripts.md        Reddit, Facebook, partner, and creator scripts
-    tracker.csv                Lead and outcome tracker
-  seo/
-    seo-pages.md               40+ SEO page targets, clusters, templates, Spanish pages
-  README.md
+```bash
+npm run typecheck
+npm test
+npm run build
 ```
 
----
+The Vitest suites cover auth and sessions, storage drivers, plan limits, letter extraction and AI verification, letter routes, deadlines and ICS files, family and invites, share links, billing and Stripe webhooks, reminders and cleanup cron, email outbox, password reset, account export and deletion.
 
-## Quick start (10 minutes)
+For the end-to-end script, start a local production server with a temporary data directory and explicit secrets:
 
-1. **Preview the page locally**
+```bash
+PL_DATA_DIR=/tmp/plainletter-e2e STORAGE_DRIVER=fs DEMO_MODE=true BETA_MODE=true \
+  AUTH_SECRET=test-auth-secret CRON_SECRET=test-cron APP_URL=http://127.0.0.1:3000 \
+  npm start
+```
 
-   ```bash
-   cd landing
-   python3 -m http.server 8899
-   # open http://127.0.0.1:8899/index.html
-   ```
+In another terminal:
 
-2. **Connect the intake form**
+```bash
+CRON_SECRET=test-cron BASE_URL=http://127.0.0.1:3000 npm run test:e2e
+```
 
-   Open `landing/app.js` and set the two constants at the top:
-
-   ```js
-   const FORM_ENDPOINT = "https://formspree.io/f/your-form-id";
-   const CONTACT_EMAIL = "you@yourdomain.com";
-   ```
-
-   - Free option: create a form at [formspree.io](https://formspree.io), copy the endpoint URL, paste it into `FORM_ENDPOINT`. Formspree supports file uploads on paid plans; for the free tier, collect a description and ask the user to email the file, or use Basin / Netlify Forms (file uploads supported).
-   - **Netlify Forms** alternative: add `data-netlify="true"` and `netlify-honeypot="_gotcha"` to the form, remove the JS `fetch` path, and deploy to Netlify.
-   - Replace the placeholder email `letters@plainletter.app` everywhere in `landing/` with an inbox you actually check. The same address appears in the guide pages under `landing/resources/`.
-   - Source attribution is already wired: guide CTAs link to `../index.html?source=<slug>#intake`, and `app.js` copies `?source=` (or `?source_page=`, `?utm_source=`) or the referring page into the hidden `source_page` and `source_channel` fields before submission.
-
-3. **Deploy the site** (pick one)
-
-   - **Vercel (currently live):** [plainletter-blond.vercel.app](https://plainletter-blond.vercel.app). The project is `plainletter` with the site root at `landing/`. To redeploy from the CLI: `cd landing && vercel deploy --prod`. To connect Git auto-deploy, link the repo in Vercel and set the project root directory to `landing`.
-   - **Netlify:** `netlify.toml` is ready at the repo root (`publish = "landing"`). Connect the repo in Netlify, or run `npx netlify deploy --prod --dir=landing`.
-   - **Cloudflare Pages:** connect this GitHub repo, set the output directory to `landing`.
-   - **GitHub Pages:** Settings -> Pages -> deploy from branch, folder `/landing` (or move files to `docs/`). Note that GitHub Pages does not serve extensionless URLs, so the canonical and sitemap URLs assume a host that does (Vercel or Netlify).
-
-4. **Set up your inbox and tracker**
-
-   - Create a filter or label for PlainLetter requests.
-   - Make a copy of `validation/tracker.csv` in Google Sheets and log every lead the same day.
-
-5. **Run the 14-day test** using `validation/manual-workflow.md`. Reply within 24 hours using the prompt and email template in `prompts/letter-analysis.md`.
+The script checks the landing and guide pages, auth redirects, signup and session, letter creation with summary quotes and deadlines, feedback, deadlines and `.ics`, share link creation and revocation, family invites, cross-family isolation, demo billing and free quota enforcement, outbox email, password reset, cron authorization, account export, and account deletion. It creates unique test accounts and deletes them at the end. Against a deployed server use `BASE_URL=https://your-domain` and the deployed `CRON_SECRET`. When Resend is configured instead of the outbox, the email token steps are reported as skipped.
 
 ---
 
-## The 14-day test at a glance
+## Environment variables
 
-| Days | What you do |
-|---|---|
-| 0-2 | Deploy page, connect form, publish 8-10 SEO pages from `seo/seo-pages.md`, set up tracker |
-| 2-4 | Warm up communities: answer real questions in caregiver and immigrant groups, share the free beta where rules allow |
-| 3-10 | Review every letter within 24 hours. Log every lead. Ask for feedback and founding pre-orders |
-| 7-10 | Ship 10-20 short videos/Reels showing a real before/after (with permission and redacted data) |
-| 10-14 | Follow up with everyone. Count metrics. Make the go/no-go call |
+Copy `.env.example` to `.env.local` for local work. Never commit `.env.local` or real secrets.
 
-### Go / no-go gate (at day 14)
+| Variable | Purpose and fallback |
+| --- | --- |
+| `AUTH_SECRET` | Secret used to sign session cookies. Required in production. Development falls back to a fixed dev secret with a warning. |
+| `PL_DATA_DIR` | Directory for the local JSON store and uploads. Defaults to `.data`. |
+| `STORAGE_DRIVER` | Set to `fs` to force local JSON and file storage. Leave empty or `auto` to use Vercel Blob when `BLOB_STORE_ID` is present, otherwise the filesystem. |
+| `BETA_MODE` | On unless exactly `false`. New signups get the beta plan and beta copy is shown. |
+| `DEMO_MODE` | On unless exactly `false`. Enables the demo account, demo billing switches, and `/app/outbox`. |
+| `NEXT_PUBLIC_DEMO_MODE` | On unless `false`. Controls whether the login page shows the demo account button. |
+| `GEMINI_API_KEY` | First AI provider when set. Also enables image and multilingual summaries. |
+| `GEMINI_MODEL` | Gemini model name. Defaults to `gemini-2.5-flash`. |
+| `OPENAI_API_KEY` | Second AI provider when set. Also enables image and multilingual summaries. |
+| `OPENAI_MODEL` | OpenAI model name. Defaults to `gpt-4o-mini`. |
+| `OPENAI_BASE_URL` | Optional OpenAI-compatible base URL. Defaults to `https://api.openai.com/v1`. |
+| `STRIPE_SECRET_KEY` | Enables Stripe Checkout and billing portal instead of demo billing. |
+| `STRIPE_WEBHOOK_SECRET` | Verifies `POST /api/stripe/webhook` signatures. Required for Stripe mode webhooks. |
+| `STRIPE_PRICE_MONTHLY` | Optional Stripe price id for the $9.99 monthly Family plan. Without it, Checkout uses inline price data. |
+| `STRIPE_PRICE_YEARLY` | Optional Stripe price id for the $59 yearly Family plan. Without it, Checkout uses inline price data. |
+| `RESEND_API_KEY` | Enables Resend email delivery instead of the logged outbox. |
+| `EMAIL_FROM` | From address for Resend. Defaults to `PlainLetter <letters@plainletter.app>`; replace with a verified address before launch. |
+| `CRON_SECRET` | Shared secret required by `/api/cron/reminders` and `/api/cron/cleanup` via `Authorization: Bearer <secret>` or `x-cron-secret`. |
+| `APP_URL` | Public base URL used in emails, share links, invites, and calendar files. Falls back to the request origin, then `http://localhost:3000`. |
 
-**GO if all three are true:**
+Vercel also injects `BLOB_STORE_ID` and `VERCEL_OIDC_TOKEN` automatically when a private Blob store is connected to the project.
 
-- 20+ qualified letter requests (the visitor had a real confusing letter and uploaded it)
-- 3+ people pre-pay or put a card down for the founding plan ($59/year), OR 10+ say they would pay $9.99/month and 5+ share it with family
-- At least 40% of respondents complete the upload without a 1:1 hand-hold
+### Demo fallbacks
 
-**PIVOT or KILL if any of these hold:**
-
-- Fewer than 10 qualified uploads after 2 weeks of real distribution
-- Nobody will pre-pay, even after receiving a useful summary
-- Most people say they would just use ChatGPT or Google Translate for free
-- You cannot get the summary back within 1 business day at quality
-
-Full details, scripts, and scoring are in `validation/manual-workflow.md`.
-
----
-
-## Product summary (for the test)
-
-- **Who it is for:** US adult children managing aging parents' paperwork, and immigrant or limited-English households. 63 million US family caregivers (AARP / National Alliance for Caregiving, 2025) and 50.4 million foreign-born residents.
-- **The job:** "I have a letter I do not understand. Tell me what it means, what the deadline is, and what to do next, in my family's language."
-- **Beta offer:** free plain-language summary within 24 hours, delivered by email.
-- **Planned pricing:** Free (2 letters/month), Family ($9.99/month or $59/year, up to 5 family members, all languages, reminders, shared summaries). Beta users can lock in the founding price.
-- **Wedge:** the family paperwork workflow, not a generic letter explainer. Multiple family members, deadline tracking, readable in the parents' language, evidence quotes from the letter, privacy-first.
+- **AI:** with no `GEMINI_API_KEY` or `OPENAI_API_KEY`, the deterministic demo analyzer produces summaries for pasted text, PDFs with selectable text, and built-in sample letters. Uploaded photos and real translations need an AI provider key. The demo analyzer still produces source quotes and uncertainties.
+- **Billing:** with no `STRIPE_SECRET_KEY`, plan changes apply directly in demo mode with `billing.status = "demo"`. The real plan limits from `lib/plans.ts` are still enforced.
+- **Email:** with no `RESEND_API_KEY`, email is logged in the `emails` collection and shown at `/app/outbox` in demo mode. Summary, invite, reminder, and password reset emails all use the same email adapter.
+- **Storage:** local filesystem by default. Set `STORAGE_DRIVER=fs` to force local storage even if a Blob store is present. With a private Vercel Blob store connected and `STORAGE_DRIVER` unset, JSON records go under `store/<collection>/<id>.json` and uploads under `uploads/<letterId>`, all with private access.
 
 ---
 
-## Safety and trust rules (do not skip)
+## Architecture and modules
 
-- PlainLetter explains documents. It is **not** legal, medical, tax, or financial advice. Say this in every reply and on every page.
-- Always show the source quote from the letter for every amount and date. If the letter is unclear, say so; never guess.
-- Urgent cases (court, eviction, deportation, medical emergency, utility shutoff, IRS levy) must tell the person to contact legal aid, a lawyer, or the number on the letter immediately.
-- Tell users to black out Social Security numbers, full bank or card numbers, and anything they do not want to share.
-- Delete uploaded letters within 30 days, or sooner on request. Never use letters or emails to train AI models. Keep files in a dedicated folder and maintain a deletion log.
-- Every key fact (amount, date, sender, reference number) must be supported by a short quote from the letter. If the letter is unclear, say so; never guess. Use AI providers with training off.
+See [docs/APP_ARCHITECTURE.md](docs/APP_ARCHITECTURE.md) for the full contract: data model, store interface and drivers, auth and session rules, API conventions, plans, privacy rules, and deployment notes.
+
+```
+app/
+  layout.tsx, globals.css    Root layout, Instrument Sans, brand tokens
+  (auth)/login, signup       Auth pages, forgot and reset password
+  app/                       Authenticated shell and pages: dashboard, new, letters/[id],
+                             deadlines, family, billing, settings, outbox
+  share/[token]              Public read-only shared summary page
+  invite/[token]             Family invite acceptance page
+  api/auth/*                 Signup, login, logout, demo, me, forgot, reset
+  api/letters/*              Create/list letters, read/delete bundle, share links
+  api/summaries/[id]/feedback
+  api/deadlines/*            List/create/update/delete deadlines and .ics download
+  api/family/*               Family overview, invites, member removal
+  api/invites/accept         Accept a family invite
+  api/share/[token]          Public share data
+  api/share-links/[id]/revoke
+  api/billing/*              Billing overview, checkout, portal
+  api/stripe/webhook         Stripe webhook handler
+  api/outbox                 Demo email outbox
+  api/account/*              Account export and deletion
+  api/cron/*                 Reminders and cleanup cron jobs
+components/                  Client UI: auth forms, upload form, summary feedback,
+                             read-aloud, share panel, deadline manager, family
+                             manager, billing panel, account settings, theme toggle
+lib/
+  auth.ts, http.ts           Password hashing, sessions, guards, JSON helpers
+  store.ts, files.ts         Store abstraction, local FS and private Vercel Blob drivers
+  extract.ts, ai.ts          Text extraction, Gemini/OpenAI/demo analysis, quote verification
+  letters.ts, deadlines.ts   Letter pipeline, feedback, deletion, deadline helpers
+  share.ts, family.ts        Share links, invites, member management
+  billing.ts, plans.ts       Stripe/demo billing, plan catalog and limits
+  email.ts, outbox.ts, reset.ts
+  cron.ts                    Reminder and cleanup jobs
+  account.ts                 Export and account deletion
+  config.ts, schemas.ts, types.ts, options.ts, samples.ts, seed.ts, serialize.ts
+landing/                     Static landing page, guides, privacy/terms, assets
+scripts/sync-landing.mjs     Copies landing/ into public/ and renames home.html
+scripts/e2e.mjs              End-to-end smoke test against a running server
+tests/                       Vitest suites
+docs/APP_ARCHITECTURE.md     Architecture and contracts
+vercel.json                  Root deployment config and cron schedules
+```
+
+There is intentionally no `app/page.tsx`. `next.config.ts` rewrites `/` to `/home.html`, `/resources` to `/resources/index.html`, `/resources/:slug` to `/resources/:slug.html`, and `/privacy` and `/terms` to the copied static files. Security headers are applied globally.
 
 ---
 
-## After the GO decision (build plan, weeks 1-5)
+## Deployment
 
-1. **Week 1:** Rebuild the intake flow as a simple app: upload, structured summary card, deadline reminder, share link, Stripe checkout ($9.99/mo or $59/yr).
-2. **Week 2:** Add multilingual summaries (Spanish first), `.ics` calendar files, and an email delivery template. Use a cheap multimodal model with source-quote checking and confidence flags for low-confidence outputs.
-3. **Week 3:** Add accounts and a family workspace (one household, multiple members, shared summaries). Add Stripe customer portal and annual plan.
-4. **Week 4:** SEO pages in English and Spanish; programmatic landing pages for top letter types; structured data; partner outreach to caregiver and immigrant organizations.
-5. **Week 5:** Launch founding plan to beta users, publish 3 case studies (with permission), and add referral credits.
+### Primary deployment: Vercel project `plainletter` at the repo root
+
+The repository root is the Next.js app and is the primary deployment. The project `plainletter` should use the repo root and the Next.js framework preset (not the old static "Other" preset). The previous standalone static landing deployment under `landing/` must not be used as the project root.
+
+- `npm run build` copies `landing/` into `public/` automatically, so landing changes ship with the app.
+- Connect a private Vercel Blob store to the project. `BLOB_STORE_ID` and `VERCEL_OIDC_TOKEN` are injected automatically; the Blob driver activates when `BLOB_STORE_ID` is present and `STORAGE_DRIVER` is not `fs`.
+- Root `vercel.json` schedules the cron jobs:
+  - `/api/cron/reminders` at `0 14 * * *` (daily 14:00 UTC)
+  - `/api/cron/cleanup` at `20 3 * * *` (daily 03:20 UTC)
+- Set production environment variables in Vercel: `AUTH_SECRET`, `CRON_SECRET`, `APP_URL`, and provider keys as they become available.
+- Deploy from the CLI with `vercel deploy --prod --project plainletter`, or connect the GitHub repo for automatic deploys from `main`.
+- The canonical origin in `landing/` is still the placeholder `https://plainletter.app`. Confirm the real domain and replace it in `landing/resources/`, `landing/robots.txt`, `landing/sitemap.xml`, and `APP_URL` before launch.
+
+`netlify.toml` and `landing/vercel.json` are legacy static-only fallback configurations for serving `landing/` by itself. They are not used by the root Next.js deployment and are not copied into `public/` (the sync script excludes `landing/vercel.json`).
 
 ---
 
-## Phase 0 status and owner checklist
+## PR history
 
-See [NEXT_STEPS.md](NEXT_STEPS.md) for the live checklist: what is done in the repo, what is blocked on the owner (real contact email, form endpoint, domain, posting approval, Stripe link), and the 14-day run plan.
+Each major piece was merged in its own PR so the owner can audit the history:
 
-Guide pages live under `landing/resources/` and are built to match the landing design system: same light and dark tokens, self-hosted Instrument Sans, accessible focus states, reduced-motion support, FAQPage and BreadcrumbList JSON-LD, official source links, illustrative sample cards, and no em or en dashes. The canonical origin is currently the placeholder `https://plainletter.app`; replace it in `landing/resources/`, `landing/robots.txt`, and `landing/sitemap.xml` once the domain is confirmed.
+| PR | Merge commit | Title |
+| --- | --- | --- |
+| [#1](https://github.com/BinarySpecter/PlainLetter/pull/1) | `585962a` | App foundation: Next.js shell, auth, storage, plans, architecture |
+| [#2](https://github.com/BinarySpecter/PlainLetter/pull/2) | `d7e482a` | Letter pipeline: upload, extraction, AI analysis, summary, dashboard |
+| [#3](https://github.com/BinarySpecter/PlainLetter/pull/3) | `1f726b3` | Deadlines, calendar, family workspace, invites, and share links |
+| [#4](https://github.com/BinarySpecter/PlainLetter/pull/4) | `f932f1a` | Billing, reminders, email outbox, account privacy, password reset |
+| [#5](https://github.com/BinarySpecter/PlainLetter/pull/5) | this PR | Integration: wire landing to app, deployment config, docs, end-to-end tests |
 
-## Notes on images and fonts
+---
+
+## Remaining launch blockers and owner tasks
+
+The app is built end to end and local tests pass. These items still need the owner before production launch:
+
+- [ ] **Domain and canonical origin.** Confirm the real domain, point DNS at Vercel, set `APP_URL`, and replace the `https://plainletter.app` placeholder in `landing/resources/`, `landing/robots.txt`, and `landing/sitemap.xml`. Submit the sitemap in Search Console.
+- [ ] **Real contact inbox.** `letters@plainletter.app` is a placeholder. Create and monitor the real inbox, then replace it in `landing/`, `landing/privacy.html`, `landing/terms.html`, `landing/resources/`, `.env.example`, and `EMAIL_FROM`.
+- [ ] **AI provider key.** Add `GEMINI_API_KEY` or `OPENAI_API_KEY` in Vercel for photo uploads and real multilingual summaries. Test real letters and confirm the provider account has training turned off. Without a key, images fail and summaries stay in the deterministic demo mode.
+- [ ] **Stripe billing.** Create the Family monthly ($9.99) and yearly ($59) prices, set `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_MONTHLY`, and `STRIPE_PRICE_YEARLY` in Vercel, point the Stripe webhook to `https://<domain>/api/stripe/webhook`, and test checkout, portal, cancellation, and failed payment events.
+- [ ] **Email delivery.** Verify the sending domain in Resend, set `RESEND_API_KEY` and a verified `EMAIL_FROM`, and send test summary, invite, reminder, and reset emails.
+- [ ] **Cron and production secrets.** Confirm `AUTH_SECRET` and `CRON_SECRET` are set in Vercel (owner has set `CRON_SECRET`), confirm the two crons appear in the Vercel project, and verify the private Blob store is connected to the `plainletter` project.
+- [ ] **Switch out of testing modes.** Set `DEMO_MODE=false` and `NEXT_PUBLIC_DEMO_MODE=false` to hide the demo account and outbox in production. Set `BETA_MODE=false` when paid plans open so new signups default to the Free plan. Keep `BETA_MODE=true` while the beta remains free.
+- [ ] **Legal review.** Have privacy, terms, and the refund and cancellation policy reviewed for the real business and domain before charging. Update the "Last updated" dates and the billing wording when paid plans open.
+- [ ] **Real user testing.** Run the flow with 3 to 5 caregivers on phones and desktops, check Spanish and other language quality with native readers, test screen reader and keyboard use, and review the guide pages for accuracy before outreach.
+
+---
+
+## Landing site, guides, brand, and validation notes
+
+### Landing page and guides
+
+- `landing/` is the static source for `/`, `/resources`, `/resources/<slug>`, `/privacy.html`, and `/terms.html`. It ships with a self-hosted Instrument Sans font, warm light and dark tokens, the coral folded-sheet mark, and Pexels photos credited in the footer.
+- The landing page hero, sample tabs, proof strip, how-it-works steps, family section, pricing, FAQ, and start panel use `home.css` and `motion.css` with reduced-motion and no-JS fallbacks. The start panel links to `/signup?next=/app/new&source=home`, with secondary links to `/login`.
+- The 10 Priority 1 guides under `landing/resources/` each have FAQPage JSON-LD kept in sync with their visible FAQ, official source links, illustrative samples, a disclaimer, and "Send a letter" CTAs to `/signup?next=/app/new&source=<slug>`.
+- Keep "Send a letter" as the primary CTA everywhere. Do not add claims of human review or human-written summaries, do not invent results or testimonials, and do not use em dashes or en dashes in copy.
+- `landing/robots.txt` and `landing/sitemap.xml` use the placeholder `https://plainletter.app` origin until the domain is confirmed. `landing/privacy.html` and `landing/terms.html` describe the real account, AI, storage, sharing, billing, and deletion behavior, and still need legal review before paid launch.
+
+### Brand and safety rules
+
+- PlainLetter explains documents. It is not legal, medical, or tax advice, and the disclaimer appears on auth pages, the app shell, summary views, shared views, and public policy pages.
+- Every amount, date, sender, and reference number in a summary must be supported by a source quote from the letter. Unclear facts go in `uncertainties`, never guessed. Urgent cases route the user to legal aid, a lawyer, the number on the letter, or 911 for immediate danger.
+- Tell users to black out Social Security numbers and full account numbers. Never serve private uploads from `public/`. Never use letters or emails to train AI models.
+- See [BRAND.md](BRAND.md) for the name, logo, palette, typography, and voice rules.
+
+### Phase 0 validation history
+
+The repo started as a phase 0 validation kit for a 14-day concierge test: a live landing page, manual letter review, outreach scripts in `validation/outreach-scripts.md`, a lead tracker in `validation/tracker.csv`, a manual prompt in `prompts/letter-analysis.md`, and an SEO plan in `seo/seo-pages.md`. The original go/no-go gate was 20 or more qualified uploads, 3 or more pre-orders, and replies within 24 hours. The owner chose to build the full product end to end in PRs #1 through #5 before completing that test. The validation assets remain useful for launch outreach, channel tests, and reading real user feedback. See [NEXT_STEPS.md](NEXT_STEPS.md) for the current launch checklist.
+
+### Notes on images, fonts, and repo basics
 
 - Fonts: Instrument Sans, self-hosted in `landing/fonts/` (SIL Open Font License).
 - Photos: Pexels (kaboompics), free to use under the Pexels license. Credits are in the footer. Replace them with original photography before a big launch if you can.
-- Sample summaries in the hero are clearly labeled "Illustrative sample" and contain realistic but invented numbers and dates. Do not present them as real client results.
+- Sample summaries in the hero and guides are clearly labeled as illustrative or examples and use invented numbers and dates. Do not present them as real client results.
+- `node_modules/`, `public/`, `.next/`, `.data/`, and `.env.local` are gitignored. `public/` is generated by `npm run sync:landing` or automatically before `dev` and `build`.

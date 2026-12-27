@@ -4,15 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Terms - PlainLetter</title>
+  <meta name="description" content="Terms of use for PlainLetter, a plain-language document summary app for families.">
   <meta name="robots" content="noindex">
-  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
   <style>
     @font-face { font-family: 'Instrument Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('fonts/instrument-sans-latin.woff2') format('woff2'); }
-    :root { color-scheme: light; --bg: #fbfaf7; --surface: #fffdfa; --ink: #26312b; --muted: #5f6b63; --line: #e8e1d5; --accent: #f2a184; --accent-ink: #3a1c12; --accent-deep: #a63d24; }
+    :root { color-scheme: light; --bg: #fbfaf7; --surface: #fffdfa; --bg-warm: #f6f1e8; --ink: #26312b; --muted: #5f6b63; --line: #e8e1d5; --accent: #f2a184; --accent-soft: #fdeee6; --accent-ink: #3a1c12; --accent-deep: #ae4429; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Instrument Sans', 'Avenir Next', 'Segoe UI', system-ui, sans-serif; font-size: 16px; line-height: 1.62; }
     .wrap { width: min(100% - 40px, 720px); margin: 0 auto; padding: 36px 0 64px; }
-    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--line); margin-bottom: 34px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--line); margin-bottom: 34px; flex-wrap: wrap; }
+    header nav { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14.5px; align-items: center; }
     a { color: var(--accent-deep); text-underline-offset: 3px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
     .mark { width: 28px; height: 28px; border-radius: 7px; display: block; flex: none; transform: rotate(-3deg); }
@@ -24,15 +26,19 @@
     ul { margin: 0 0 12px; padding-left: 20px; }
     li { margin-bottom: 6px; }
     strong { color: var(--ink); }
-    .note { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 22px 0; font-size: 14.5px; }
+    .note { background: var(--accent-soft); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 22px 0; font-size: 14.5px; }
+    .note strong { color: var(--accent-deep); }
     footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <a class="brand" href="index.html"><img class="mark" src="favicon.svg" width="28" height="28" alt="">PlainLetter</a>
-      <a href="index.html">Back to home</a>
+      <a class="brand" href="/"><img class="mark" src="/favicon.svg" width="28" height="28" alt="">PlainLetter</a>
+      <nav aria-label="Page links">
+        <a href="/">Back to home</a>
+        <a href="/login">Log in</a>
+      </nav>
     </header>
 
     <main>
@@ -44,27 +50,49 @@
       </div>
 
       <h2>What the service does</h2>
-      <p>You send us a photo or PDF of a letter, and we send back a plain-language summary that may include what the letter is, the amount, the deadline, suggested next steps, and quotes from the letter. During beta, summaries are free and prepared with AI tools.</p>
+      <p>You create a free account, then upload a photo or PDF of a letter, paste its text, or try a sample letter. PlainLetter prepares a plain-language summary that may include what the letter is, the sender, amounts, the deadline, suggested next steps, and quotes from the letter. PlainLetter also lets you track deadlines, share a single summary by link, and invite family members to a shared workspace.</p>
+
+      <h2>Accounts and family workspace</h2>
+      <ul>
+        <li>You are responsible for the information you give us and for keeping your password safe.</li>
+        <li>You can reset your password from the login page. Tell us right away if you think someone else has access to your account.</li>
+        <li>Family workspace owners can invite members and change the plan. Members you invite can see the workspace letters, summaries, deadlines, and share links.</li>
+        <li>Only the family owner can remove members or change the plan. The owner cannot be removed from their own workspace.</li>
+      </ul>
+
+      <h2>Plans and billing</h2>
+      <ul>
+        <li>During beta, the service is free while we test.</li>
+        <li>After beta, the Free plan includes 2 letters per month, 1 family member, and English or Spanish summaries.</li>
+        <li>The Family plan is $9.99 per month or $59 per year and includes unlimited letters, up to 5 family members, all supported languages, deadline reminders and calendar files, and shared summaries. Beta users may be offered a founding price.</li>
+        <li>When paid plans are enabled, payments are handled by Stripe. Prices, taxes, and renewal terms will be shown before you pay. You can cancel at any time, and cancellation stops future charges. Refund and cancellation details will be posted before paid plans start.</li>
+      </ul>
 
       <h2>Limits and accuracy</h2>
       <ul>
-        <li>AI tools can make mistakes, and scanned letters can be hard to read. Always check the original letter before paying, mailing, or signing anything.</li>
-        <li>We do not review every page of long documents unless you ask. We may tell you when something is unclear instead of guessing.</li>
-        <li>We do not act as your lawyer, doctor, accountant, or tax preparer, and no professional relationship is created by using PlainLetter.</li>
+        <li>AI tools can make mistakes, and scanned or photographed letters can be hard to read. Always check the original letter before paying, mailing, signing, or responding to anything.</li>
+        <li>We may tell you when something is unclear instead of guessing. We do not review every page of long documents by hand.</li>
+        <li>We do not act as your lawyer, doctor, accountant, or tax preparer, and using PlainLetter does not create a professional relationship.</li>
       </ul>
 
-      <h2>Emergencies and legal deadlines</h2>
-      <p>Do not rely on PlainLetter for emergencies or urgent legal matters such as court dates, eviction, deportation, or medical emergencies. Contact a lawyer, local legal aid, or emergency services right away.</p>
+      <h2>Emergencies and urgent matters</h2>
+      <p>Do not rely on PlainLetter for emergencies or urgent legal matters such as court dates, eviction, deportation, a utility shutoff, an IRS levy, or a medical emergency. Contact a lawyer, legal aid, the number on the letter, or emergency services right away. If someone is in immediate danger, call 911.</p>
 
       <h2>Your responsibilities</h2>
       <ul>
         <li>Only send letters that you have the right to share.</li>
-        <li>Do not send Social Security numbers, full bank or card numbers, or other information you do not want to share.</li>
-        <li>Use the service for lawful, personal, or business purposes.</li>
+        <li>Black out Social Security numbers, full bank or card numbers, and any other information you do not want to share.</li>
+        <li>Use the service for lawful personal or business purposes, and do not attempt to break, overload, or misuse it.</li>
       </ul>
 
-      <h2>Beta service and billing</h2>
-      <p>During beta, summaries are free. We may introduce paid plans later, and we will tell you the price before charging you. The service is provided "as is" without warranties. To the fullest extent allowed by law, PlainLetter is not liable for indirect or consequential losses, missed deadlines, or decisions made based on a summary.</p>
+      <h2>Share links</h2>
+      <p>Share links are visible to anyone who has the link until they expire or you revoke them. Create them only for people you trust. You can revoke a share link from the letter summary page at any time.</p>
+
+      <h2>Account deletion</h2>
+      <p>You can export your data and delete your account in Settings. Deleting your account removes your account and the family workspace data you own. Deleting a family member account removes that member from the workspace but keeps the family letters for the remaining members.</p>
+
+      <h2>Beta service and disclaimers</h2>
+      <p>The service is provided &quot;as is&quot; and &quot;as available&quot; without warranties of any kind, to the fullest extent allowed by law. PlainLetter is not liable for indirect or consequential losses, missed deadlines, or decisions made based on a summary. We may update these terms as the product changes. If we make important changes, we will post the updated date on this page.</p>
 
       <h2>Contact</h2>
       <p>Questions about these terms? Email <a href="mailto:letters@plainletter.app">letters@plainletter.app</a>.</p>
