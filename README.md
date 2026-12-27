@@ -4,7 +4,38 @@
 
 PlainLetter is a mobile-first web app for US family caregivers and immigrant families who receive confusing official mail: IRS notices, medical bills and EOBs, insurance denials, Medicaid and SNAP letters, USCIS notices, utility, rent, and debt letters.
 
-This repo is the **phase 0 validation and launch starter kit**. The 14-day plan is a concierge test: a live landing page, manual letter reviews done by you, and a clear go/no-go gate. Do not build the full app until the gate passes.
+This repo started as the **phase 0 validation and launch starter kit**. The 14-day plan is a concierge test: a live landing page, manual letter reviews done by you, and a clear go/no-go gate. App PRs are now underway alongside that validation work, and the full product app lives at the repo root.
+
+---
+
+## Product app (under construction)
+
+The product foundation is a Next.js 15 App Router app at the repo root, alongside the untouched static landing site in `landing/`. It includes accounts, sessions, a family workspace shell, a storage abstraction with local JSON and private Vercel Blob drivers, plan limits, auth API routes, and placeholder pages for upcoming features.
+
+### Local setup
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). The landing page is served at `/`, and the app starts at `/login` and `/app`. With the default demo mode on, use "Try the demo account" on the login page. The local JSON store writes to `.data/` by default. All external services (AI, billing, email) have demo fallbacks, so no API keys are required to run locally.
+
+### Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Syncs `landing/` into `public/` and starts Next.js on port 3000. |
+| `npm run build` | Syncs the landing site and builds the production app. |
+| `npm start` | Serves the production build on port 3000. |
+| `npm run typecheck` | Runs TypeScript with `tsc --noEmit`. |
+| `npm test` | Runs the Vitest suites in `tests/`. |
+| `npm run sync:landing` | Copies `landing/` to `public/` and renames `index.html` to `home.html`. |
+
+Do not edit `public/` by hand. It is generated and gitignored. Edit `landing/` for public marketing pages or `app/` for product pages.
+
+See [docs/APP_ARCHITECTURE.md](docs/APP_ARCHITECTURE.md) for the full architecture, data model, store and auth contracts, planned routes, env vars, privacy rules, and deployment notes.
 
 ---
 

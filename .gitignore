@@ -1,10 +1,15 @@
 .DS_Store
 Thumbs.db
 node_modules/
+.next/
+*.tsbuildinfo
+public/
+.data/
 .env
 .env.*
+!.env.example
 *.log
 uploads/
 letters/
-
 .vercel
+coverage/
