@@ -12,12 +12,19 @@ This repo is the **phase 0 validation and launch starter kit**. The 14-day plan 
 
 ```
 plainletter/
-  landing/                     Static landing page (HTML, CSS, JS, self-hosted font, photos)
+  landing/                     Static site root (HTML, CSS, JS, self-hosted font, photos)
     index.html                 Hero, sample preview, how it works, bento, pricing, FAQ, intake form
-    styles.css                 Light + dark tokens, responsive layout
-    app.js                     Tabs, theme toggle, form validation and submit
+    styles.css                 Light + dark tokens, responsive layout, article and resources styles
+    app.js                     Tabs, theme toggle, form validation, form submit, source attribution
     privacy.html, terms.html   Beta policy pages
+    resources/                 10 Priority 1 guides plus a resources index page
+      index.html               Guide index with internal links and CTA
+      explain-this-letter.html, medical-bill-explained.html, what-is-an-eob.html, ...
+    robots.txt, sitemap.xml    Crawl rules and sitemap for the site root
+    vercel.json                Vercel clean URLs and caching headers
     fonts/, img/               Self-hosted assets
+  netlify.toml                 Netlify config (publishes landing/ with security headers)
+  NEXT_STEPS.md                Live phase 0 checklist and owner blockers
   prompts/
     letter-analysis.md         Manual analysis prompt, JSON schema, QA checklist, email template
   validation/
@@ -52,13 +59,15 @@ plainletter/
 
    - Free option: create a form at [formspree.io](https://formspree.io), copy the endpoint URL, paste it into `FORM_ENDPOINT`. Formspree supports file uploads on paid plans; for the free tier, collect a description and ask the user to email the file, or use Basin / Netlify Forms (file uploads supported).
    - **Netlify Forms** alternative: add `data-netlify="true"` and `netlify-honeypot="_gotcha"` to the form, remove the JS `fetch` path, and deploy to Netlify.
-   - Replace the placeholder email `letters@plainletter.app` everywhere in `landing/` with an inbox you actually check.
+   - Replace the placeholder email `letters@plainletter.app` everywhere in `landing/` with an inbox you actually check. The same address appears in the guide pages under `landing/resources/`.
+   - Source attribution is already wired: guide CTAs link to `../index.html?source=<slug>#intake`, and `app.js` copies `?source=` (or `?source_page=`, `?utm_source=`) or the referring page into the hidden `source_page` and `source_channel` fields before submission.
 
-3. **Deploy the landing page** (pick one)
+3. **Deploy the site** (pick one)
 
-   - Netlify Drop: drag the `landing/` folder into [app.netlify.com/drop](https://app.netlify.com/drop).
-   - Cloudflare Pages / Vercel: connect this GitHub repo, set the output directory to `landing`.
-   - GitHub Pages: Settings -> Pages -> deploy from branch, folder `/landing` (or move files to `docs/`).
+   - **Vercel (currently live):** [plainletter-blond.vercel.app](https://plainletter-blond.vercel.app). The project is `plainletter` with the site root at `landing/`. To redeploy from the CLI: `cd landing && vercel deploy --prod`. To connect Git auto-deploy, link the repo in Vercel and set the project root directory to `landing`.
+   - **Netlify:** `netlify.toml` is ready at the repo root (`publish = "landing"`). Connect the repo in Netlify, or run `npx netlify deploy --prod --dir=landing`.
+   - **Cloudflare Pages:** connect this GitHub repo, set the output directory to `landing`.
+   - **GitHub Pages:** Settings -> Pages -> deploy from branch, folder `/landing` (or move files to `docs/`). Note that GitHub Pages does not serve extensionless URLs, so the canonical and sitemap URLs assume a host that does (Vercel or Netlify).
 
 4. **Set up your inbox and tracker**
 
@@ -128,6 +137,12 @@ Full details, scripts, and scoring are in `validation/manual-workflow.md`.
 5. **Week 5:** Launch founding plan to beta users, publish 3 case studies (with permission), and add referral credits.
 
 ---
+
+## Phase 0 status and owner checklist
+
+See [NEXT_STEPS.md](NEXT_STEPS.md) for the live checklist: what is done in the repo, what is blocked on the owner (real contact email, form endpoint, domain, posting approval, Stripe link), and the 14-day run plan.
+
+Guide pages live under `landing/resources/` and are built to match the landing design system: same light and dark tokens, self-hosted Instrument Sans, accessible focus states, reduced-motion support, FAQPage and BreadcrumbList JSON-LD, official source links, illustrative sample cards, and no em or en dashes. The canonical origin is currently the placeholder `https://plainletter.app`; replace it in `landing/resources/`, `landing/robots.txt`, and `landing/sitemap.xml` once the domain is confirmed.
 
 ## Notes on images and fonts
 

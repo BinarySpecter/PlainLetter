@@ -1,0 +1,23 @@
+# Netlify configuration for PlainLetter.
+# Connect this repo to Netlify and it will publish the static site in landing/ at the site root.
+# For a one-off upload: npx netlify deploy --prod --dir=landing
+
+[build]
+  publish = "landing"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
