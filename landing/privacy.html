@@ -8,9 +8,9 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <style>
     @font-face { font-family: 'Instrument Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('fonts/instrument-sans-latin.woff2') format('woff2'); }
-    :root { color-scheme: light; --bg: #f4f5f0; --surface: #fbfcf9; --ink: #16211c; --muted: #546159; --line: #d5dad1; --accent: #b8452a; --accent-deep: #852c18; }
+    :root { color-scheme: light; --bg: #fbfaf7; --surface: #fffdfa; --ink: #26312b; --muted: #5f6b63; --line: #e8e1d5; --accent: #f2a184; --accent-ink: #3a1c12; --accent-deep: #a63d24; }
     @media (prefers-color-scheme: dark) {
-      :root { color-scheme: dark; --bg: #0f1512; --surface: #161e19; --ink: #edf2ec; --muted: #a8b5ab; --line: #2a362e; --accent: #e67a5c; --accent-deep: #f09073; }
+      :root { color-scheme: dark; --bg: #10140f; --surface: #171c16; --ink: #f0f1e8; --muted: #b0b5a6; --line: #2c3329; --accent: #e67a5c; --accent-ink: #1d0f0a; --accent-deep: #f29a80; }
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Instrument Sans', 'Avenir Next', 'Segoe UI', system-ui, sans-serif; font-size: 16px; line-height: 1.62; }
@@ -18,7 +18,7 @@
     header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--line); margin-bottom: 34px; }
     a { color: var(--accent-deep); text-underline-offset: 3px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
-    .mark { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: #fffaf6; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; transform: rotate(-3deg); }
+    .mark { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; transform: rotate(-3deg); }
     h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 8px; }
     .updated { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
     h2 { font-size: 1.15rem; letter-spacing: -0.015em; margin: 30px 0 8px; }
