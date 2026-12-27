@@ -11,6 +11,7 @@ Live checklist for the 14-day concierge test. Tick items as they ship. Do not bu
 - [x] Warm, caregiver-focused landing refresh: empathy section with a family share preview and native-script language chips, warmer neutrals and soft layered cards, plainer and kinder copy, reassurance beside the intake form
 - [x] Motion-led landing rewrite: visible copy cut from ~1,832 to ~583 words, clear hero offer and "Helps with" line, animated letter-to-summary demo with accessible tabs, sticky how-it-works sequence, family band, short pricing and FAQ, full intake form preserved
 - [x] Light palette tuned: light theme is the default for first-time visitors, soft coral accent with dark warm text, readable terracotta indicators, dark mode available from the footer toggle
+- [x] Brand identity: kept the name PlainLetter (recommended; alternatives documented in [BRAND.md](BRAND.md)), designed the folded sheet and check mark, generated vector wordmark and logo lockups, brand board, and applied the new mark to the header, footer, privacy/terms pages, resource pages, and favicon
 - [x] 10 Priority 1 guide pages under [landing/resources/](landing/resources/) with FAQ JSON-LD, official sources, illustrative samples, disclaimers, and "Send a letter" CTAs
 - [x] Warmer guide copy: per-letter reassurance notes, friendlier CTA invitations, and FAQ wording kept in sync with the FAQPage JSON-LD
 - [x] Resources index page and internal links ([landing/resources/index.html](landing/resources/index.html))
@@ -26,6 +27,7 @@ Live checklist for the 14-day concierge test. Tick items as they ship. Do not bu
 - [ ] **Real contact email.** `letters@plainletter.app` is a placeholder. Replace it in `landing/index.html`, `landing/app.js`, `landing/privacy.html`, `landing/terms.html`, and every file in `landing/resources/`.
 - [ ] **Form endpoint.** `FORM_ENDPOINT` in `landing/app.js` is empty. Paste a Formspree, Basin, or Netlify Forms endpoint, or confirm Netlify Forms so the form can be switched to `data-netlify="true"`.
 - [ ] **Domain and deploy target.** Canonical URLs, Open Graph URLs, `robots.txt`, and `sitemap.xml` assume `https://plainletter.app`. Confirm the domain (or give the final origin) and the host. Vercel is live on a temporary URL, Netlify is preconfigured via `netlify.toml`, and Cloudflare Pages and GitHub Pages also work.
+- [ ] **Brand sign-off.** Confirm the name PlainLetter stays (recommended) and approve the new folded sheet and check mark. If you want a different name, pick one from [BRAND.md](BRAND.md) and the wordmark can be regenerated with the same mark.
 - [ ] **Public posting approval.** Outreach scripts are drafted in `validation/outreach-scripts.md`. Do not post to communities until the owner approves the wording and accounts.
 - [ ] **Stripe Payment Link** for the refundable founding reservation ($10 reservation or $59 founding annual plan) before day 11 of the test.
 

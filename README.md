@@ -27,6 +27,8 @@ plainletter/
     fonts/, img/               Self-hosted assets
   netlify.toml                 Netlify config (publishes landing/ with security headers)
   NEXT_STEPS.md                Live phase 0 checklist and owner blockers
+  BRAND.md                     Brand guide: name, logo concept, usage, colors, typography, voice
+  brand/                       Brand assets: logo SVGs, brand board HTML/PNG, wordmark
   prompts/
     letter-analysis.md         Manual analysis prompt, JSON schema, QA checklist, email template
   validation/

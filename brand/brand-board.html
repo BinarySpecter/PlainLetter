@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PlainLetter brand board</title>
+<style>
+  @font-face {
+    font-family: 'Instrument Sans';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: block;
+    src: url('../landing/fonts/instrument-sans-latin.woff2') format('woff2');
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1600px; height: 1200px; background: #f4efe6; }
+  body {
+    font-family: 'Instrument Sans', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+    color: #26312b;
+    -webkit-font-smoothing: antialiased;
+  }
+  .board {
+    width: 1600px;
+    height: 1200px;
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 16px;
+    background: #f4efe6;
+  }
+  .panel {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 22px;
+    background: #fffdfa;
+    border: 1px solid rgba(38, 49, 43, 0.09);
+    border-radius: 18px;
+  }
+  .p-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 9.5px;
+    line-height: 1.2;
+    font-weight: 650;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #5f6b63;
+  }
+  .p-label.light { color: rgba(255, 253, 250, 0.82); }
+
+  /* 01 cover */
+  .p-cover { justify-content: space-between; }
+  .cover-center { display: flex; align-items: center; justify-content: center; flex: 1; padding: 8px 0; }
+  .cover-center img { width: 330px; display: block; }
+  .cover-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e8e1d5;
+    font-size: 13px;
+  }
+  .cover-foot span:first-child { font-weight: 650; }
+  .cover-foot span:last-child { color: #5f6b63; font-size: 11px; letter-spacing: 0.04em; }
+
+  /* 02 essence */
+  .p-essence { background: #f2a184; border-color: #f2a184; color: #3a1c12; justify-content: space-between; }
+  .p-essence .p-label { color: rgba(58, 28, 18, 0.72); }
+  .essence-big { font-size: 58px; line-height: 0.94; letter-spacing: -0.045em; font-weight: 700; }
+  .essence-foot { font-size: 15px; line-height: 1.35; font-weight: 550; max-width: 24ch; }
+
+  /* 03 digital */
+  .browser { margin-top: 14px; flex: 1; display: flex; flex-direction: column; border-radius: 13px; border: 1px solid #e8e1d5; background: #fbfaf7; overflow: hidden; }
+  .browser-bar { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-bottom: 1px solid #e8e1d5; background: #f6f1e8; }
+  .dots { display: flex; gap: 4px; }
+  .dots i { width: 5px; height: 5px; border-radius: 50%; background: #c9bfae; display: block; }
+  .url { flex: 1; text-align: center; font-size: 8.5px; color: #5f6b63; background: #fffdfa; border-radius: 999px; padding: 2px 8px; margin-right: 28px; }
+  .browser-body { padding: 12px 14px 0; flex: 1; display: flex; flex-direction: column; }
+  .mini-nav { display: flex; align-items: center; justify-content: space-between; }
+  .mini-brand { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: -0.025em; }
+  .mini-brand img { width: 17px; height: 17px; }
+  .mini-cta { font-size: 7.5px; font-weight: 650; background: #f2a184; color: #3a1c12; padding: 4px 9px; border-radius: 999px; }
+  .mini-hero { margin-top: 14px; }
+  .mini-h1 { font-size: 26px; line-height: 1.02; letter-spacing: -0.04em; font-weight: 700; max-width: 13ch; }
+  .mini-sub { margin-top: 7px; font-size: 9.5px; line-height: 1.4; color: #5f6b63; max-width: 34ch; }
+  .mini-pills { display: flex; gap: 6px; margin-top: 10px; }
+  .mini-btn, .mini-ghost { font-size: 8px; font-weight: 650; padding: 5px 10px; border-radius: 999px; }
+  .mini-btn { background: #f2a184; color: #3a1c12; }
+  .mini-ghost { border: 1px solid #b3a893; color: #26312b; background: #fffdfa; }
+  .mini-stage { margin-top: 12px; flex: 1; background: #f6f1e8; border-radius: 12px 12px 0 0; padding: 9px 10px 0; display: flex; gap: 8px; align-items: flex-end; overflow: hidden; }
+  .mini-paper { width: 46%; height: 68px; background: #fffdfa; border-radius: 7px; padding: 8px; transform: rotate(-2deg); box-shadow: 0 6px 12px -8px rgba(70,55,40,.35); }
+  .mini-paper i { display: block; height: 4px; border-radius: 4px; background: #f3c5b4; margin-bottom: 5px; }
+  .mini-paper i:nth-child(1) { width: 38%; background: #f2a184; }
+  .mini-paper i:nth-child(2) { width: 88%; }
+  .mini-paper i:nth-child(3) { width: 62%; }
+  .mini-summary { width: 56%; background: #fffdfa; border-radius: 8px; padding: 8px 9px; box-shadow: 0 8px 16px -10px rgba(70,55,40,.4); margin-bottom: 10px; }
+  .mini-summary small { display: block; font-size: 6.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #5f6b63; font-weight: 650; }
+  .mini-summary b { display: block; font-size: 10px; margin-top: 3px; letter-spacing: -0.01em; }
+  .mini-chip { display: inline-block; margin-top: 5px; font-size: 6.5px; font-weight: 650; background: #fdeee6; color: #ae4429; padding: 2px 6px; border-radius: 999px; }
+
+  /* 04 construction */
+  .construct-wrap { position: relative; flex: 1; margin-top: 8px; display: flex; align-items: center; justify-content: center; }
+  .construct-grid {
+    position: absolute; inset: 10px 38px;
+    background-image: linear-gradient(rgba(38,49,43,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(38,49,43,.08) 1px, transparent 1px);
+    background-size: 18px 18px;
+    border-radius: 10px;
+  }
+  .construct-wrap::before, .construct-wrap::after { content: ""; position: absolute; background: rgba(174,68,41,.36); }
+  .construct-wrap::before { left: 12%; right: 12%; top: 50%; height: 1px; }
+  .construct-wrap::after { top: 16%; bottom: 16%; left: 50%; width: 1px; }
+  .construct-wrap img { position: relative; width: 166px; height: 166px; display: block; }
+  .construct-notes { display: flex; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid #e8e1d5; font-size: 10px; color: #5f6b63; }
+  .construct-notes b { color: #26312b; font-weight: 650; display: block; }
+
+  /* 05 color */
+  .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; flex: 1; }
+  .swatch { display: flex; flex-direction: column; gap: 5px; }
+  .swatch .chip { height: 92px; border-radius: 12px; border: 1px solid rgba(38,49,43,.12); }
+  .swatch b { font-size: 11px; font-weight: 650; margin-top: 2px; }
+  .swatch span { font-size: 9px; letter-spacing: .05em; color: #5f6b63; }
+  .swatch small { font-size: 8.5px; color: #5f6b63; }
+
+  /* 06 typography */
+  .p-type { background: #10140f; border-color: #10140f; color: #f0f1e8; }
+  .p-type .p-label { color: rgba(240, 241, 232, 0.6); }
+  .type-row { display: flex; align-items: flex-end; gap: 16px; margin-top: 8px; }
+  .aa { font-size: 118px; line-height: 0.82; letter-spacing: -0.06em; font-weight: 700; color: #f0f1e8; }
+  .type-meta { padding-bottom: 6px; }
+  .type-meta b { display: block; font-size: 13px; font-weight: 650; }
+  .type-meta span { display: block; margin-top: 4px; font-size: 10px; line-height: 1.45; color: #b0b5a6; }
+  .alpha { margin-top: 14px; padding-top: 11px; border-top: 1px solid #2c3329; font-size: 10.5px; letter-spacing: 0.055em; color: #b0b5a6; white-space: nowrap; }
+  .type-sample { margin-top: auto; font-size: 21px; line-height: 1.12; letter-spacing: -0.03em; font-weight: 650; color: #f0f1e8; }
+
+  /* 07 physical */
+  .p-physical { background: #f6f1e8; }
+  .envelope {
+    position: relative;
+    margin: 14px auto 0;
+    width: 78%;
+    flex: 1;
+    background: #fffdfa;
+    border: 1px solid #e8e1d5;
+    border-radius: 10px;
+    padding: 16px 18px;
+    transform: rotate(-2.5deg);
+    box-shadow: 0 18px 28px -22px rgba(70,55,40,.45);
+    display: flex;
+    flex-direction: column;
+    max-height: 238px;
+  }
+  .env-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .env-top img { width: 122px; display: block; }
+  .env-stamp { width: 48px; height: 48px; border-radius: 10px; border: 2px dashed #d9a28d; display: flex; align-items: center; justify-content: center; transform: rotate(4deg); }
+  .env-stamp img { width: 34px; height: 34px; }
+  .env-lines { margin-top: 20px; display: grid; gap: 7px; }
+  .env-lines i { display: block; height: 4px; border-radius: 4px; background: #ece6da; width: 62%; }
+  .env-lines i:nth-child(2) { width: 48%; }
+  .env-lines i:nth-child(3) { width: 54%; }
+  .env-address { margin-top: auto; padding-top: 12px; font-size: 11px; line-height: 1.4; color: #5f6b63; }
+  .env-address b { display: block; font-size: 12px; color: #26312b; font-weight: 650; margin-bottom: 2px; }
+
+  /* 08 image */
+  .p-photo { padding: 0; border-color: #e8e1d5; background: #26312b; }
+  .p-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .photo-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,20,15,.28) 0%, rgba(16,20,15,0) 38%, rgba(16,20,15,.78) 100%); }
+  .photo-inner { position: relative; z-index: 1; height: 100%; padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; color: #fffdfa; }
+  .photo-text { font-size: 25px; line-height: 1.06; letter-spacing: -0.035em; font-weight: 650; max-width: 15ch; }
+  .photo-text span { display: block; margin-top: 8px; font-size: 10px; line-height: 1.4; font-weight: 500; letter-spacing: 0; color: rgba(255,253,250,.8); max-width: 32ch; }
+
+  /* 09 system detail */
+  .detail-sizes { display: flex; align-items: flex-end; gap: 16px; margin-top: 18px; }
+  .detail-sizes img { display: block; }
+  .detail-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
+  .d-chip { font-size: 10px; font-weight: 650; padding: 6px 11px; border-radius: 999px; background: #f4efe6; color: #26312b; }
+  .d-chip.coral { background: #fdeee6; color: #ae4429; }
+  .d-chip.solid { background: #f2a184; color: #3a1c12; }
+  .detail-langs { margin-top: 14px; font-size: 12px; line-height: 1.5; color: #5f6b63; letter-spacing: 0.01em; }
+  .detail-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid #e8e1d5; font-size: 10px; line-height: 1.4; color: #5f6b63; }
+  .detail-foot b { color: #26312b; font-weight: 650; }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <section class="panel p-cover">
+    <div class="p-label"><span>PlainLetter</span><span>Identity 2026</span></div>
+    <div class="cover-center"><img src="logo.svg" alt="PlainLetter"></div>
+    <div class="cover-foot"><span>Every letter, made clear.</span><span>plainletter.app</span></div>
+  </section>
+
+  <section class="panel p-essence">
+    <div class="p-label"><span>02 / Essence</span><span>Warm. Plain. On your side.</span></div>
+    <div class="essence-big">Every letter,<br>made clear.</div>
+    <div class="essence-foot">Plain summaries for family paperwork.</div>
+  </section>
+
+  <section class="panel p-digital">
+    <div class="p-label"><span>03 / Digital</span><span>Landing header</span></div>
+    <div class="browser">
+      <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">plainletter.app</span></div>
+      <div class="browser-body">
+        <div class="mini-nav">
+          <div class="mini-brand"><img src="logo-mark.svg" alt=""><b>PlainLetter</b></div>
+          <span class="mini-cta">Send a letter</span>
+        </div>
+        <div class="mini-hero">
+          <div class="mini-h1">Know what any bill or notice means.</div>
+          <div class="mini-sub">Get what it means, the deadline, and your next step, in your family's language.</div>
+          <div class="mini-pills"><span class="mini-btn">Send a letter</span><span class="mini-ghost">See how it works</span></div>
+        </div>
+        <div class="mini-stage">
+          <div class="mini-paper"><i></i><i></i><i></i></div>
+          <div class="mini-summary">
+            <small>Plain summary</small>
+            <b>IRS CP2000 notice</b>
+            <span class="mini-chip">Reply by March 14</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel p-construction">
+    <div class="p-label"><span>04 / Symbol</span><span>Folded sheet + check</span></div>
+    <div class="construct-wrap">
+      <div class="construct-grid"></div>
+      <img src="logo-mark.svg" alt="">
+    </div>
+    <div class="construct-notes">
+      <span><b>Sheet</b>36 x 44</span>
+      <span><b>Fold</b>11 x 11</span>
+      <span><b>Tile radius</b>15 / 64</span>
+      <span><b>Check</b>4.6 stroke</span>
+    </div>
+  </section>
+
+  <section class="panel p-color">
+    <div class="p-label"><span>05 / Color</span><span>Light default, dark optional</span></div>
+    <div class="swatches">
+      <div class="swatch">
+        <div class="chip" style="background:#fffdfa"></div>
+        <b>Paper</b><span>#FFFDFA</span><small>Cards and quiet space</small>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#26312b"></div>
+        <b>Ink</b><span>#26312B</span><small>Headlines and body</small>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#f2a184"></div>
+        <b>Coral</b><span>#F2A184</span><small>Primary action and warmth</small>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#ae4429"></div>
+        <b>Terracotta</b><span>#AE4429</span><small>Links, checks, emphasis</small>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#f6f1e8"></div>
+        <b>Sand</b><span>#F6F1E8</span><small>Warm stages and bands</small>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#10140f"></div>
+        <b>Forest</b><span>#10140F</span><small>Optional dark canvas</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel p-type">
+    <div class="p-label light"><span>06 / Typeface</span><span>Instrument Sans / 400 to 700</span></div>
+    <div class="type-row">
+      <span class="aa">Aa</span>
+      <div class="type-meta">
+        <b>Plain, open, friendly</b>
+        <span>Display tracking -0.04em<br>Body 16px / 1.6<br>Self-hosted, OFL</span>
+      </div>
+    </div>
+    <div class="alpha">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+    <div class="type-sample">Know what any bill or notice means.</div>
+  </section>
+
+  <section class="panel p-physical">
+    <div class="p-label"><span>07 / Paper</span><span>Letter and stamp</span></div>
+    <div class="envelope">
+      <div class="env-top">
+        <img src="logo.svg" alt="PlainLetter">
+        <div class="env-stamp"><img src="logo-mark.svg" alt=""></div>
+      </div>
+      <div class="env-lines"><i></i><i></i><i></i></div>
+      <div class="env-address">
+        <b>Plain summaries for family paperwork.</b>
+        Open the mail. Know what it wants. Take the next step.
+      </div>
+    </div>
+  </section>
+
+  <section class="panel p-photo">
+    <img src="../landing/img/desk-documents.jpg" alt="">
+    <div class="photo-shade"></div>
+    <div class="photo-inner">
+      <div class="p-label light"><span>08 / Image</span><span>Real paper, warm light</span></div>
+      <div class="photo-text">
+        No stock gloss.
+        <span>Just the mail on the table, the people it belongs to, and a calm next step.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel p-detail">
+    <div class="p-label"><span>09 / System</span><span>Voice in the product</span></div>
+    <div class="detail-sizes">
+      <img src="logo-mark.svg" width="56" alt="">
+      <img src="logo-mark.svg" width="36" alt="">
+      <img src="logo-mark.svg" width="24" alt="">
+      <img src="logo-mark.svg" width="16" alt="">
+    </div>
+    <div class="detail-chips">
+      <span class="d-chip solid">Read aloud</span>
+      <span class="d-chip">Add deadline</span>
+      <span class="d-chip coral">Illustrative sample</span>
+      <span class="d-chip">Deleted in 30 days</span>
+    </div>
+    <div class="detail-langs">English / Español / Tiếng Việt / 中文 / العربية</div>
+    <div class="detail-foot"><b>PlainLetter explains documents.</b> It is not legal, medical, or tax advice.</div>
+  </section>
+
+</div>
+</body>
+</html>

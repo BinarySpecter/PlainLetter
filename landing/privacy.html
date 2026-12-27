@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy - PlainLetter</title>
   <meta name="robots" content="noindex">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
   <style>
     @font-face { font-family: 'Instrument Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('fonts/instrument-sans-latin.woff2') format('woff2'); }
     :root { color-scheme: light; --bg: #fbfaf7; --surface: #fffdfa; --ink: #26312b; --muted: #5f6b63; --line: #e8e1d5; --accent: #f2a184; --accent-ink: #3a1c12; --accent-deep: #a63d24; }
@@ -15,7 +15,7 @@
     header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--line); margin-bottom: 34px; }
     a { color: var(--accent-deep); text-underline-offset: 3px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
-    .mark { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; transform: rotate(-3deg); }
+    .mark { width: 28px; height: 28px; border-radius: 7px; display: block; flex: none; transform: rotate(-3deg); }
     h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 8px; }
     .updated { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
     h2 { font-size: 1.15rem; letter-spacing: -0.015em; margin: 30px 0 8px; }
@@ -31,7 +31,7 @@
 <body>
   <div class="wrap">
     <header>
-      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">PL</span>PlainLetter</a>
+      <a class="brand" href="index.html"><img class="mark" src="favicon.svg" width="28" height="28" alt="">PlainLetter</a>
       <a href="index.html">Back to home</a>
     </header>
 
