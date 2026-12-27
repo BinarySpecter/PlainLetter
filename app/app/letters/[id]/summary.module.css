@@ -194,9 +194,6 @@
   display: grid;
   gap: 16px;
 }
-.sharePlaceholder {
-  background: var(--bg-warm);
-}
 .failedCard {
   display: grid;
   gap: 12px;

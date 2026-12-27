@@ -92,6 +92,24 @@ export function clientIp(request: Request): string {
   return "local";
 }
 
+export function requestOrigin(request: Request): string {
+  const url = new URL(request.url);
+  const forwardedProto = request.headers
+    .get("x-forwarded-proto")
+    ?.split(",")[0]
+    ?.trim();
+  const forwardedHost = request.headers
+    .get("x-forwarded-host")
+    ?.split(",")[0]
+    ?.trim();
+  const host =
+    forwardedHost ||
+    request.headers.get("host")?.split(",")[0]?.trim() ||
+    url.host;
+  const proto = forwardedProto || url.protocol.replace(/:$/, "");
+  return `${proto}://${host}`;
+}
+
 export function resetRateLimits(): void {
   buckets.clear();
 }
