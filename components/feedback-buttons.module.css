@@ -1,0 +1,31 @@
+.wrap {
+  display: grid;
+  gap: 10px;
+}
+.question {
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--ink);
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.option {
+  min-width: 86px;
+}
+.selected {
+  border-color: var(--accent-deep);
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+.status {
+  min-height: 20px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.error {
+  color: var(--error);
+  font-weight: 600;
+}

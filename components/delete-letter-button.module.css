@@ -1,0 +1,11 @@
+.wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.error {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--error);
+}

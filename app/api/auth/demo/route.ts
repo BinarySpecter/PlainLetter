@@ -12,6 +12,7 @@ import {
   json,
   rateLimit,
 } from "@/lib/http";
+import { ensureDemoData } from "@/lib/seed";
 import { store } from "@/lib/store";
 import type { Family, User } from "@/lib/types";
 
@@ -76,6 +77,12 @@ export async function POST(request: NextRequest) {
       updatedAt: now,
     };
     await store.set("families", DEMO_FAMILY_ID, family);
+  }
+
+  try {
+    await ensureDemoData();
+  } catch {
+    console.warn("Demo sample letters could not be seeded.");
   }
 
   const response = json({ ok: true, user: publicUser(user) });

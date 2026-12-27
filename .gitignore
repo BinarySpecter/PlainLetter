@@ -9,7 +9,7 @@ public/
 .env.*
 !.env.example
 *.log
-uploads/
-letters/
+/uploads/
+/letters/
 .vercel
 coverage/
