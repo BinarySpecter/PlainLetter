@@ -7,9 +7,15 @@ interface AuthFormProps {
   mode: "login" | "signup";
   nextPath: string;
   demoEnabled: boolean;
+  resetNotice?: boolean;
 }
 
-export function AuthForm({ mode, nextPath, demoEnabled }: AuthFormProps) {
+export function AuthForm({
+  mode,
+  nextPath,
+  demoEnabled,
+  resetNotice = false,
+}: AuthFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -92,6 +98,12 @@ export function AuthForm({ mode, nextPath, demoEnabled }: AuthFormProps) {
             : "Sign in to see your family letters, deadlines, and next steps."}
         </p>
 
+        {!isSignup && resetNotice && !error ? (
+          <p className="note" role="status" style={{ marginTop: 18 }}>
+            Your password has been reset. Sign in with your new password.
+          </p>
+        ) : null}
+
         {error ? (
           <p className="error-text" role="alert" style={{ marginTop: 18 }}>
             {error}
@@ -163,7 +175,11 @@ export function AuthForm({ mode, nextPath, demoEnabled }: AuthFormProps) {
               <p id="password-help" className="help">
                 Use at least 8 characters.
               </p>
-            ) : null}
+            ) : (
+              <p className="help" style={{ textAlign: "right" }}>
+                <Link href="/forgot-password">Forgot password?</Link>
+              </p>
+            )}
           </div>
 
           <button
