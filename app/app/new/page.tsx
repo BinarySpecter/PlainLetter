@@ -1,20 +1,29 @@
 import type { Metadata } from "next";
-import { PlaceholderPage } from "@/components/placeholder-page";
+import { LetterUploadForm } from "@/components/letter-upload-form";
+import { requireUser } from "@/lib/auth";
+import { aiProvider } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Send a letter",
 };
 
-export default function NewLetterPage() {
+export default async function NewLetterPage() {
+  await requireUser("/app/new");
+  const demoMode = aiProvider() === "demo";
+
   return (
-    <PlaceholderPage
-      title="Send a letter"
-      description="Upload a bill, notice, or letter and get a plain summary, deadline, and next step."
-      points={[
-        "Upload a PDF or photo, or paste the text of a letter.",
-        "Tell us whose letter it is and the language your family prefers.",
-        "Read a plain summary with source quotes, warnings, and next steps.",
-      ]}
-    />
+    <div>
+      <div className="page-head">
+        <div>
+          <h1 className="page-title">Send a letter</h1>
+          <p className="page-sub">
+            Upload a bill, notice, or letter, paste the text, or try a sample.
+            PlainLetter will explain it in plain words, show the deadline, and
+            list the next steps.
+          </p>
+        </div>
+      </div>
+      <LetterUploadForm demoMode={demoMode} />
+    </div>
   );
 }

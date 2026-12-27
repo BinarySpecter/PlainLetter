@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  getCurrentFamily,
-  requireUser,
-} from "@/lib/auth";
+import { getCurrentFamily, requireUser } from "@/lib/auth";
 import { isDemoMode } from "@/lib/config";
+import { getFamilyLetters } from "@/lib/letters";
 import {
   canAddFamilyMember,
   canSendLetter,
@@ -12,19 +10,56 @@ import {
   getPlanLimits,
 } from "@/lib/plans";
 import { store, storeDriver } from "@/lib/store";
-import type { Letter } from "@/lib/types";
+import type { Letter, SummaryRecord } from "@/lib/types";
+import styles from "./dashboard.module.css";
 
 export const metadata: Metadata = {
   title: "Dashboard",
 };
+
+function formatDay(value: string): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+}
+
+function formatDeadlineDate(value: string): string {
+  const date = new Date(`${value}T12:00:00Z`);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+}
+
+function statusBadgeClass(status: Letter["status"]): string {
+  if (status === "ready") return "badge badge-accent";
+  if (status === "failed") return `badge ${styles.failedBadge}`;
+  return "badge";
+}
+
+function statusText(status: Letter["status"]): string {
+  if (status === "ready") return "Ready";
+  if (status === "failed") return "Could not read";
+  if (status === "processing") return "Reading";
+  return "Queued";
+}
 
 export default async function DashboardPage() {
   const user = await requireUser("/app");
   const family = await getCurrentFamily(user);
   if (!family) return null;
 
-  const letters = await store.list<Letter>("letters");
-  const usedThisMonth = countLettersThisMonth(letters, family.id);
+  const allLetters = await store.list<Letter>("letters");
+  const familyLetters = await getFamilyLetters(family.id);
+  const usedThisMonth = countLettersThisMonth(allLetters, family.id);
   const letterQuota = canSendLetter(family, usedThisMonth);
   const memberQuota = canAddFamilyMember(family);
   const limits = getPlanLimits(family.plan);
@@ -32,6 +67,22 @@ export default async function DashboardPage() {
   const demoOn = isDemoMode();
   const driver = storeDriver();
   const unlimitedLetters = !Number.isFinite(limits.lettersPerMonth);
+
+  const lettersWithSummaries = await Promise.all(
+    familyLetters.map(async (letter) => {
+      let summary: SummaryRecord | null = null;
+      if (letter.summaryId) {
+        const candidate = await store.get<SummaryRecord>(
+          "summaries",
+          letter.summaryId,
+        );
+        if (candidate && candidate.familyId === family.id) {
+          summary = candidate;
+        }
+      }
+      return { letter, summary };
+    }),
+  );
 
   return (
     <div>
@@ -105,27 +156,109 @@ export default async function DashboardPage() {
                 Storage: {driver === "blob" ? "Vercel Blob (private)" : "local filesystem"}
               </li>
               <li>Demo fallbacks: {demoOn ? "on" : "off"}</li>
-              <li>Languages: {limits.languages === "all" ? "All supported" : limits.languages.join(", ")}</li>
+              <li>
+                Languages: {limits.languages === "all" ? "All supported" : limits.languages.join(", ")}
+              </li>
             </ul>
           </section>
         </div>
 
-        <section className="card card-warm">
-          <h2 className="card-title">Send your first letter</h2>
-          <p className="card-text">
-            In the next update you will upload a photo or PDF of a bill,
-            insurance notice, or official letter. PlainLetter will pull out
-            what it means, the deadline, and the next step in your family&apos;s
-            language.
-          </p>
-          <div className="page-actions" style={{ marginTop: 16 }}>
-            <Link className="btn btn-primary btn-sm" href="/app/new">
-              Send a letter
-            </Link>
-            <Link className="btn btn-secondary btn-sm" href="/app/family">
-              Invite family
-            </Link>
+        <section className={styles.lettersSection} aria-labelledby="letters-title">
+          <div className={styles.sectionHead}>
+            <h2 id="letters-title" className={styles.sectionTitle}>
+              Your letters
+            </h2>
+            {familyLetters.length > 0 ? (
+              <span className={styles.sectionCount}>
+                {familyLetters.length} {familyLetters.length === 1 ? "letter" : "letters"}
+              </span>
+            ) : null}
           </div>
+
+          {lettersWithSummaries.length === 0 ? (
+            <div className={`card card-warm ${styles.emptyState}`}>
+              <h3 className="card-title">No letters yet</h3>
+              <p className="card-text">
+                Send a letter by uploading a PDF or photo, pasting the text, or
+                trying a sample IRS notice, hospital bill, or USCIS request.
+              </p>
+              <div className={styles.emptyActions}>
+                <Link className="btn btn-primary btn-sm" href="/app/new">
+                  Send a letter
+                </Link>
+                <Link className="btn btn-secondary btn-sm" href="/app/new">
+                  Try a sample letter
+                </Link>
+              </div>
+            </div>
+          ) : (
+            <ul className={styles.letterList}>
+              {lettersWithSummaries.map(({ letter, summary }) => {
+                const data = summary?.data ?? null;
+                const title = data?.document_type
+                  ? data.document_type
+                  : letter.letterType && letter.letterType !== "Not sure"
+                    ? letter.letterType
+                    : letter.fileName;
+                const deadlineLabel = data?.deadline.date
+                  ? formatDeadlineDate(data.deadline.date)
+                  : data?.deadline.date_text || "No deadline found";
+                return (
+                  <li key={letter.id} className={`card ${styles.letterItem}`}>
+                    <div className={styles.letterTop}>
+                      <h3 className={styles.letterTitle}>{title}</h3>
+                      <div className="status-row">
+                        {data?.urgent_review ? (
+                          <span className={`badge ${styles.urgentBadge}`}>
+                            Needs urgent review
+                          </span>
+                        ) : null}
+                        <span className={statusBadgeClass(letter.status)}>
+                          {statusText(letter.status)}
+                        </span>
+                      </div>
+                    </div>
+                    <div className={styles.letterMeta}>
+                      <span>{letter.fileName}</span>
+                      <span>For: {letter.whose}</span>
+                      <span>Added {formatDay(letter.createdAt)}</span>
+                      <span>Delete by {formatDay(letter.deleteAt)}</span>
+                    </div>
+                    {data ? (
+                      <p className={styles.letterVerdict}>{data.verdict}</p>
+                    ) : letter.status === "failed" ? (
+                      <p className={styles.letterVerdict}>
+                        {letter.error || "We could not read this letter. Try again or paste the text."}
+                      </p>
+                    ) : (
+                      <p className={styles.letterVerdict}>
+                        We are still reading this letter.
+                      </p>
+                    )}
+                    <div className={styles.letterFooter}>
+                      <span
+                        className={`${styles.deadline} ${
+                          data?.deadline.date ? "" : styles.deadlineMuted
+                        }`}
+                      >
+                        {data?.deadline.date
+                          ? `Deadline: ${deadlineLabel}`
+                          : letter.status === "ready"
+                            ? deadlineLabel
+                            : "Deadline: checking"}
+                      </span>
+                      <Link
+                        className={styles.linkButton}
+                        href={`/app/letters/${letter.id}`}
+                      >
+                        View summary
+                      </Link>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </section>
 
         <p className="note">
