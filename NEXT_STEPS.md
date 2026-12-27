@@ -8,7 +8,9 @@ Live checklist for the 14-day concierge test. Tick items as they ship. Do not bu
 
 - [x] Landing page with working sample tabs, theme toggle, and validated intake form ([landing/index.html](landing/index.html))
 - [x] Privacy and terms pages ([landing/privacy.html](landing/privacy.html), [landing/terms.html](landing/terms.html))
-- [x] Warm, caregiver-focused landing page refresh: empathy section with a family share preview and native-script language chips, warmer neutrals and soft layered cards, plainer and kinder copy, reassurance beside the intake form
+- [x] Warm, caregiver-focused landing refresh: empathy section with a family share preview and native-script language chips, warmer neutrals and soft layered cards, plainer and kinder copy, reassurance beside the intake form
+- [x] Motion-led landing rewrite: visible copy cut from ~1,832 to ~583 words, clear hero offer and "Helps with" line, animated letter-to-summary demo with accessible tabs, sticky how-it-works sequence, family band, short pricing and FAQ, full intake form preserved
+- [x] Light palette tuned: light theme is the default for first-time visitors, soft coral accent with dark warm text, readable terracotta indicators, dark mode available from the footer toggle
 - [x] 10 Priority 1 guide pages under [landing/resources/](landing/resources/) with FAQ JSON-LD, official sources, illustrative samples, disclaimers, and "Send a letter" CTAs
 - [x] Warmer guide copy: per-letter reassurance notes, friendlier CTA invitations, and FAQ wording kept in sync with the FAQPage JSON-LD
 - [x] Resources index page and internal links ([landing/resources/index.html](landing/resources/index.html))

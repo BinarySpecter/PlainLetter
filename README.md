@@ -13,9 +13,11 @@ This repo is the **phase 0 validation and launch starter kit**. The 14-day plan 
 ```
 plainletter/
   landing/                     Static site root (HTML, CSS, JS, self-hosted font, photos)
-    index.html                 Hero, sample preview, how it works, bento, pricing, FAQ, intake form
-    styles.css                 Light + dark tokens, responsive layout, article and resources styles
-    app.js                     Tabs, theme toggle, form validation, form submit, source attribution
+    index.html                 Concise motion-led landing: split hero, animated letter-to-summary demo, steps, family band, pricing, FAQ, intake
+    home.css                   Landing-only layout and component styles (loaded only by index.html)
+    motion.css, motion.js      Landing-only reveal, demo animation, and sticky how-it-works motion (reduced-motion and no-JS safe)
+    styles.css                 Shared light + dark tokens, base components, article and resources styles
+    app.js                     Tabs, theme toggle (light default), form validation and submit, source attribution
     privacy.html, terms.html   Beta policy pages
     resources/                 10 Priority 1 guides plus a resources index page
       index.html               Guide index with internal links and CTA

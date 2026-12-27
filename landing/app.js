@@ -59,6 +59,15 @@ const CONTACT_EMAIL = "letters@plainletter.app"; // Replace with the inbox you a
       p.classList.toggle("is-active", show);
     });
     if (moveFocus) tab.focus();
+    document.dispatchEvent(
+      new CustomEvent("pl:tabchange", {
+        detail: {
+          index: tabs.indexOf(tab),
+          tab: tab,
+          panel: document.getElementById(tab.getAttribute("aria-controls"))
+        }
+      })
+    );
   }
 
   tabs.forEach(function (tab, index) {
