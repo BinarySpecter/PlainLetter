@@ -92,6 +92,57 @@ const CONTACT_EMAIL = "letters@plainletter.app"; // Replace with the inbox you a
   const successEl = document.getElementById("formSuccess");
   const submitBtn = form.querySelector('button[type="submit"]');
 
+  /* ---------- Source attribution ----------
+     Fills hidden source_page / source_channel fields from ?source= (or
+     ?source_page, ?utm_source) and falls back to the referring page. */
+  function cleanSource(value) {
+    if (!value) return "";
+    return String(value).replace(/[\u0000-\u001f]/g, "").trim().slice(0, 200);
+  }
+
+  function captureSource() {
+    let params;
+    try {
+      params = new URLSearchParams(window.location.search);
+    } catch (e) {
+      params = null;
+    }
+    const querySource = params
+      ? params.get("source") || params.get("source_page") || params.get("utm_source") || ""
+      : "";
+    const queryChannel = params
+      ? params.get("source_channel") || params.get("utm_medium") || ""
+      : "";
+
+    let sourcePage = cleanSource(querySource);
+    let channel = cleanSource(queryChannel);
+
+    if (!sourcePage && document.referrer) {
+      try {
+        const ref = new URL(document.referrer);
+        if (ref.hostname && ref.hostname !== window.location.hostname) {
+          sourcePage = cleanSource(ref.hostname + ref.pathname);
+        } else if (ref.pathname) {
+          sourcePage = cleanSource(ref.pathname);
+        }
+      } catch (e) {
+        sourcePage = cleanSource(document.referrer);
+      }
+    }
+
+    if (!channel) {
+      if (querySource) channel = "organic";
+      else if (document.referrer) channel = "referral";
+      else channel = "direct";
+    }
+
+    const sourceField = form.querySelector('input[name="source_page"]');
+    if (sourceField) sourceField.value = sourcePage || "direct";
+    const channelField = form.querySelector('input[name="source_channel"]');
+    if (channelField) channelField.value = channel;
+  }
+  captureSource();
+
   function setError(fieldId, message) {
     const errorEl = document.getElementById(fieldId + "-error");
     const input = document.getElementById(fieldId);

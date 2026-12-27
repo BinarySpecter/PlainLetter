@@ -25,6 +25,7 @@
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#how">How it works</a>
+        <a href="resources/index.html">Guides</a>
         <a href="#sample">See a sample</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
@@ -387,6 +388,8 @@
           <div class="form-card">
             <form id="letterForm" action="#" method="post" enctype="multipart/form-data" novalidate>
               <input type="hidden" name="_subject" value="New PlainLetter beta request">
+              <input type="hidden" name="source_page" id="sourcePage" value="">
+              <input type="hidden" name="source_channel" id="sourceChannel" value="">
               <div class="hp-field" aria-hidden="true">
                 <label for="company">Leave this field empty</label>
                 <input id="company" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
@@ -452,9 +455,9 @@
 
               <div class="field">
                 <label for="letterFile">Upload the letter</label>
-                <input id="letterFile" name="letter" type="file" accept="image/*,.pdf,application/pdf" required aria-describedby="file-help file-error">
+                <input id="letterFile" name="letter" type="file" accept="image/*,.pdf,application/pdf" required aria-describedby="file-help letterFile-error">
                 <p class="field-help" id="file-help">JPG, PNG, or PDF up to 10 MB. Black out Social Security and full account numbers first.</p>
-                <p class="field-error" id="file-error" hidden></p>
+                <p class="field-error" id="letterFile-error" hidden></p>
               </div>
 
               <div class="field">
@@ -496,6 +499,7 @@
         </div>
         <nav class="foot-links" aria-label="Footer">
           <a href="#how">How it works</a>
+          <a href="resources/index.html">Guides</a>
           <a href="#pricing">Pricing</a>
           <a href="#faq">FAQ</a>
           <a href="privacy.html">Privacy</a>
