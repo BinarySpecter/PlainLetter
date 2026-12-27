@@ -6,27 +6,26 @@ const CONTACT_EMAIL = "letters@plainletter.app"; // Replace with the inbox you a
 (function () {
   "use strict";
 
-  /* ---------- Theme toggle (auto by system, manual override saved) ---------- */
+  /* ---------- Theme toggle (light by default, manual dark choice saved) ---------- */
   const root = document.documentElement;
   const themeToggle = document.getElementById("themeToggle");
-  const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
   try {
     const saved = localStorage.getItem("pl-theme");
     if (saved === "light" || saved === "dark") root.dataset.theme = saved;
   } catch (e) {
-    /* localStorage can be blocked; auto theme still works */
+    /* localStorage can be blocked; the light default still works */
   }
 
   function effectiveDark() {
-    if (root.dataset.theme === "dark") return true;
-    if (root.dataset.theme === "light") return false;
-    return darkQuery.matches;
+    return root.dataset.theme === "dark";
   }
 
   function syncThemeLabel() {
-    if (!themeToggle) return;
     const dark = effectiveDark();
+    if (themeColorMeta) themeColorMeta.setAttribute("content", dark ? "#10140f" : "#fbfaf7");
+    if (!themeToggle) return;
     themeToggle.textContent = dark ? "Switch to light mode" : "Switch to dark mode";
     themeToggle.setAttribute("aria-pressed", String(dark));
   }
@@ -40,11 +39,6 @@ const CONTACT_EMAIL = "letters@plainletter.app"; // Replace with the inbox you a
         localStorage.setItem("pl-theme", next);
       } catch (e) {}
       syncThemeLabel();
-    });
-  }
-  if (darkQuery.addEventListener) {
-    darkQuery.addEventListener("change", function () {
-      if (!root.dataset.theme) syncThemeLabel();
     });
   }
 
