@@ -90,7 +90,7 @@ export async function readUpload(
   const letterId = parseUploadKey(storageKey);
 
   if (isBlobDriver()) {
-    const result = await get(storageKey, { access: "private" }).catch(
+    const result = await get(storageKey, { access: "private", useCache: false }).catch(
       (error) => {
         if (isNotFoundError(error)) return null;
         throw error;
