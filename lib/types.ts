@@ -19,6 +19,7 @@ export interface User {
   createdAt: string;
   familyId: string;
   role: "owner" | "member";
+  source?: string;
   deletedAt?: string | null;
 }
 

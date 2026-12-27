@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
     });
   }
 
-  const { name, email, password } = parsed.data;
+  const { name, email, password, source } = parsed.data;
   const existing = await store.list<User>("users");
   if (existing.some((user) => user.email.toLowerCase() === email)) {
     return errorJson("An account with this email already exists.", 409);
@@ -67,6 +67,7 @@ export async function POST(request: NextRequest) {
     createdAt: now,
     familyId,
     role: "owner",
+    ...(source ? { source } : {}),
   };
 
   await store.set("families", familyId, family);
