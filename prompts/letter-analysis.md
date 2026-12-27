@@ -1,6 +1,6 @@
 # PlainLetter manual analysis guide (beta concierge workflow)
 
-Use this prompt with a multimodal model that can read images and PDFs (Gemini, ChatGPT, or the API). During beta, **do not send raw model output to a user**. A person must check every amount, date, name, and obligation against the original letter, then paste the checked result into the email template below.
+Use this prompt with a multimodal model that can read images and PDFs (Gemini, ChatGPT, or the API). During beta, **check every amount, date, name, and obligation against the original letter before sending**. Then paste the checked result into the email template below.
 
 > Privacy first: use a work account or API key with training disabled, or a temporary chat. Do not paste letters into a personal account that uses your chats for training. Store letter files in a dedicated folder and delete them within 30 days.
 
@@ -81,7 +81,7 @@ FIELD NOTES
 
 ---
 
-## 2. Human review checklist (before sending anything)
+## 2. Accuracy checklist (before sending anything)
 
 Run this for every letter. It takes 3-5 minutes once you are used to it.
 
@@ -190,5 +190,5 @@ FROM THE LETTER
 - Use a small multimodal model (for example Gemini Flash-Lite or a low-cost vision model) with the schema enforced as JSON.
 - Feed 1-5 page images or the PDF, not the raw email HTML.
 - Store the JSON and the source file separately from the email inbox; set a 30-day TTL.
-- Send low-confidence or urgent cases to a human review queue.
+- Flag low-confidence or urgent cases for extra attention before sending.
 - Log token cost per letter; target under $0.02 per letter.

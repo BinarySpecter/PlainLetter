@@ -227,7 +227,7 @@ const CONTACT_EMAIL = "letters@plainletter.app"; // Replace with the inbox you a
       }
     }
     if (!consent.checked) {
-      setError("consent", "Please agree so we can review your letter.");
+      setError("consent", "Please agree so we can prepare your summary.");
       firstInvalid = firstInvalid || consent;
     }
     return firstInvalid;

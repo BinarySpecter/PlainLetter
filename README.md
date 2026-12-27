@@ -115,7 +115,7 @@ Full details, scripts, and scoring are in `validation/manual-workflow.md`.
 
 - **Who it is for:** US adult children managing aging parents' paperwork, and immigrant or limited-English households. 63 million US family caregivers (AARP / National Alliance for Caregiving, 2025) and 50.4 million foreign-born residents.
 - **The job:** "I have a letter I do not understand. Tell me what it means, what the deadline is, and what to do next, in my family's language."
-- **Beta offer:** free, human-reviewed summary within 24 hours, delivered by email.
+- **Beta offer:** free plain-language summary within 24 hours, delivered by email.
 - **Planned pricing:** Free (2 letters/month), Family ($9.99/month or $59/year, up to 5 family members, all languages, reminders, shared summaries). Beta users can lock in the founding price.
 - **Wedge:** the family paperwork workflow, not a generic letter explainer. Multiple family members, deadline tracking, readable in the parents' language, evidence quotes from the letter, privacy-first.
 
@@ -126,16 +126,16 @@ Full details, scripts, and scoring are in `validation/manual-workflow.md`.
 - PlainLetter explains documents. It is **not** legal, medical, tax, or financial advice. Say this in every reply and on every page.
 - Always show the source quote from the letter for every amount and date. If the letter is unclear, say so; never guess.
 - Urgent cases (court, eviction, deportation, medical emergency, utility shutoff, IRS levy) must tell the person to contact legal aid, a lawyer, or the number on the letter immediately.
-- Tell users to black out Social Security numbers, full bank or card numbers, and anything they do not want reviewed.
+- Tell users to black out Social Security numbers, full bank or card numbers, and anything they do not want to share.
 - Delete uploaded letters within 30 days, or sooner on request. Never use letters or emails to train AI models. Keep files in a dedicated folder and maintain a deletion log.
-- During beta, a person reviews every summary before it is sent. Never send a raw model output without checking amounts, dates, names, and deadlines against the original letter.
+- Every key fact (amount, date, sender, reference number) must be supported by a short quote from the letter. If the letter is unclear, say so; never guess. Use AI providers with training off.
 
 ---
 
 ## After the GO decision (build plan, weeks 1-5)
 
 1. **Week 1:** Rebuild the intake flow as a simple app: upload, structured summary card, deadline reminder, share link, Stripe checkout ($9.99/mo or $59/yr).
-2. **Week 2:** Add multilingual summaries (Spanish first), `.ics` calendar files, and an email delivery template. Use a cheap multimodal model with source-quote checking and a human review queue for low-confidence outputs.
+2. **Week 2:** Add multilingual summaries (Spanish first), `.ics` calendar files, and an email delivery template. Use a cheap multimodal model with source-quote checking and confidence flags for low-confidence outputs.
 3. **Week 3:** Add accounts and a family workspace (one household, multiple members, shared summaries). Add Stripe customer portal and annual plan.
 4. **Week 4:** SEO pages in English and Spanish; programmatic landing pages for top letter types; structured data; partner outreach to caregiver and immigrant organizations.
 5. **Week 5:** Launch founding plan to beta users, publish 3 case studies (with permission), and add referral credits.

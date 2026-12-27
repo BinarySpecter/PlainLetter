@@ -1,6 +1,6 @@
 # PlainLetter 14-day validation workflow
 
-**Goal:** prove that US caregivers and immigrant families with a confusing official letter will (a) upload it, (b) find a plain-language, human-checked summary useful, and (c) pay for it.
+**Goal:** prove that US caregivers and immigrant families with a confusing official letter will (a) upload it, (b) find a plain-language, source-quoted summary useful, and (c) pay for it.
 
 **Hypothesis:** at least 20 qualified uploads and 3 pre-orders from 2 weeks of focused community and SEO distribution, at a cost under $200.
 
@@ -21,7 +21,7 @@
 ## Daily routine (about 2 hours a day)
 
 1. **Morning (20 min):** check form submissions and email. Confirm receipt within a few hours. Log every lead in the tracker with source.
-2. **Analyze and reply (60-90 min):** run each letter through the prompt in `prompts/letter-analysis.md`, complete the human checklist, send the summary email within 24 hours (same day if possible), and ask the one-question feedback + pricing question.
+2. **Analyze and reply (60-90 min):** run each letter through the prompt in `prompts/letter-analysis.md`, complete the accuracy checklist, send the summary email within 24 hours (same day if possible), and ask the one-question feedback + pricing question.
 3. **Distribution (30 min):** one useful community comment or post, one partner outreach email, or one short video. Never spam; lead with help.
 4. **Evening (10 min):** update tracker, check stats (visitors, uploads, replies, opens, pre-orders), schedule next day's follow-ups.
 
@@ -69,7 +69,7 @@
 | Visitors | Unique visitors to landing + SEO pages | 300+ in 14 days (organic/community) |
 | Upload starts | Started the intake form | 10-15% of visitors |
 | Completed uploads | Valid letter + email + consent | 50-60% of starts; goal 20+ qualified |
-| Replies sent | Human-checked summary emailed | 100% within 24 hours |
+| Replies sent | Plain summary emailed | 100% within 24 hours |
 | Useful | "Yes" to "Was this useful?" | 70%+ of respondents |
 | Pay intent | "Yes" to $9.99/mo or $59/yr | 30%+ of respondents |
 | Pre-orders | Paid refundable reservation | 3+ |

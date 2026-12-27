@@ -37,7 +37,7 @@ When to get help right away
 
 FAQ (3-5 questions, add FAQPage JSON-LD)
 
-CTA: "Have one of these letters now? Send it to PlainLetter for a free, human-checked summary."
+CTA: "Have one of these letters now? Send it to PlainLetter for a free plain-language summary."
 Disclaimer + last reviewed date + official source links
 ```
 

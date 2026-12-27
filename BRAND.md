@@ -29,9 +29,9 @@ A rename affects the domain, inbox, logo wordmark, page titles, metadata, and ou
 
 - **Audience:** US adult children managing aging parents' paperwork, and immigrant or limited-English households.
 - **Job:** "I have a letter I do not understand. Tell me what it means, what the deadline is, and what to do next, in my family's language."
-- **Beta offer:** free, human-reviewed plain-language summary by email within 24 hours.
+- **Beta offer:** free plain-language summary by email within 24 hours.
 - **Planned pricing:** Free (2 letters a month); Family $9.99/month or $59/year, up to 5 family members.
-- **Wedge:** a family paperwork workflow, not a generic letter explainer: real person review, deadline and calendar, request in the parent's language with read-aloud, source quotes, 30-day deletion, and sharing with siblings and caregivers.
+- **Wedge:** a family paperwork workflow, not a generic letter explainer: deadline and calendar, request in the parent's language with read-aloud, source quotes, 30-day deletion, and sharing with siblings and caregivers.
 - **Category line:** PlainLetter explains documents. It is not legal, medical, or tax advice.
 
 ## Personality and voice

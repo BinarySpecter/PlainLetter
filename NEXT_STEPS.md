@@ -48,7 +48,7 @@ Live checklist for the 14-day concierge test. Tick items as they ship. Do not bu
 - [ ] Day 1: read the guide pages once for accuracy, then warm up accounts.
 - [ ] Day 2 to 3: post in 2 to 3 communities where rules allow (after owner approval).
 - [ ] Day 2 to 4: send 10 partner or organization DMs.
-- [ ] Day 3 to 10: reply to every letter within 24 hours with a human-checked summary.
+- [ ] Day 3 to 10: reply to every letter within 24 hours with a clear summary that quotes the letter.
 - [ ] Day 7: midpoint funnel review. Fix the biggest drop-off.
 - [ ] Day 11: open the refundable founding pre-order to everyone served.
 - [ ] Day 14: score against the go/no-go gate and write a one-page decision memo.

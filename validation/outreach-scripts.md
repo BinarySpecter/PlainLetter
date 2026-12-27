@@ -12,11 +12,11 @@ Tone rules: be a person, not a brand. Lead with help. Be transparent that you ar
 
 > I have been helping my family deal with official mail (insurance notices, hospital bills, IRS letters), and I know I am not the only one who stares at a page of jargon and has no idea what to do by when.
 >
-> I built a small beta called PlainLetter: you send a photo or PDF of a letter, and a real person + AI sends back a short summary by email: what it is, the amount, the deadline, three next steps, and the exact lines from the letter as proof. You can ask for it in your parent's language, and it reminds you before the deadline.
+> I built a small beta called PlainLetter: you send a photo or PDF of a letter, and PlainLetter emails back a short summary: what it is, the amount, the deadline, three next steps, and the exact lines from the letter as proof. You can ask for it in your parent's language, and it reminds you before the deadline.
 >
-> It is free during beta (I reply within 24 hours), no app or account needed. It is not legal, medical, or tax advice, just a careful plain-language explanation.
+> It is free during beta (the summary arrives by email within 24 hours), no app or account needed. It is not legal, medical, or tax advice, just a careful plain-language explanation.
 >
-> If you have a confusing letter sitting on the table right now, I would love to review it for you: [link]
+> If you have a confusing letter sitting on the table right now, I would love for you to try it: [link]
 >
 > I am especially interested in what makes you trust it (or not). If you try it, tell me honestly whether it helped. Mods: happy to remove if this is not allowed.
 
@@ -32,7 +32,7 @@ Lead with a specific, practical value post, not a pitch. Then mention the beta i
 
 > I have been building a tool that explains confusing official letters in plain language, and I keep seeing the same questions about RFEs. Here is the short version of what an RFE usually asks for and how to avoid the common mistakes: [3-4 genuinely useful bullets with official USCIS links].
 >
-> If you have an RFE or another notice and want a second pair of eyes on what it is asking for, I am running a free beta where a person reviews the letter and emails back a plain summary with the deadline and next steps: [link]. Not legal advice; if your case is urgent, contact legal aid or a lawyer.
+> If you have an RFE or another notice and want a second pair of eyes on what it is asking for, I am running a free beta where you get back a plain summary with the deadline and next steps by email within 24 hours: [link]. Not legal advice; if your case is urgent, contact legal aid or a lawyer.
 
 **Example title (health insurance):** How to read an EOB vs a medical bill (and the 3 things to check before paying)
 
@@ -45,7 +45,7 @@ Lead with a specific, practical value post, not a pitch. Then mention the beta i
 
 > Not a lawyer, but here is how I would read this: [1-2 specific helpful observations]. The thing I would do first is [action] by [date] because [consequence].
 >
-> I am actually building a free beta that does this carefully for people: it turns a letter into a plain summary with the deadline and next steps, and a person checks it before it goes out. If you want, send it here: [link]. No pressure.
+> I am actually building a free beta that does this carefully for people: it turns a letter into a plain summary with the deadline and next steps, emailed within 24 hours. If you want, send it here: [link]. No pressure.
 
 Only mention the link when it genuinely fits. Never pretend to be a satisfied customer.
 
@@ -55,13 +55,13 @@ Only mention the link when it genuinely fits. Never pretend to be a satisfied cu
 
 Ask an admin first:
 
-> Hi, I am testing a free tool that explains confusing official letters (insurance notices, medical bills, IRS letters, USCIS notices) in plain language and sends back the deadline and next steps, in your family's language. A real person checks every summary, and it is free during beta. Would it be okay to share it with the group as a resource?
+> Hi, I am testing a free tool that explains confusing official letters (insurance notices, medical bills, IRS letters, USCIS notices) in plain language and sends back the deadline and next steps, in your family's language. Every summary shows the exact lines from the letter, and it is free during beta. Would it be okay to share it with the group as a resource?
 
 After approval:
 
 > Hi everyone. I am building PlainLetter, a free beta for families who get confusing official mail. You send a photo or PDF of a letter, and within 24 hours you get a plain summary by email: what it is, how much, the deadline, three next steps, and the exact lines from the letter so you can check it yourself. Read-aloud and translation included. No app needed.
 >
-> It is free during beta and a person reviews every letter. It is not legal, medical, or tax advice.
+> It is free during beta, and every summary shows the exact lines from the letter. It is not legal, medical, or tax advice.
 >
 > If you have a letter that has been sitting on the table because you do not know what it wants, you can send it here: [link]. Feedback welcome, especially what would make it easier for your parents to understand.
 
@@ -75,7 +75,7 @@ After approval:
 >
 > I am building PlainLetter, a free beta service that helps families understand confusing official letters (insurance notices, hospital bills, benefits letters, IRS and USCIS notices). Someone sends a photo or PDF of a letter, and within 24 hours they get a short plain-language summary by email: what it is, the amount, the deadline, three next steps, and the exact lines from the letter. Families can request it in their language.
 >
-> A person reviews every summary before it is sent, and it is free during beta. This is not legal, medical, or tax advice; we explain the letter and point people to you or to the right official resource when something needs a professional.
+> Every summary shows the exact lines from the letter, and it is free during beta. This is not legal, medical, or tax advice; we explain the letter and point people to you or to the right official resource when something needs a professional.
 >
 > Would it be useful to share a simple one-page flyer or link with the families you serve? I am happy to review a few letters from your clients first so you can see the quality. No cost or obligation.
 >
@@ -86,7 +86,7 @@ After approval:
 
 **DM version (LinkedIn, Instagram):**
 
-> Hi {{NAME}}, I am testing a free service that turns confusing official letters (insurance, medical bills, benefits, immigration) into plain-language summaries with the deadline and next steps, checked by a real person. I would love to offer it free to a few families you work with and hear whether it helps. Would that be okay?
+> Hi {{NAME}}, I am testing a free service that turns confusing official letters (insurance, medical bills, benefits, immigration) into plain-language summaries with the deadline and next steps, with the exact lines from the letter included. I would love to offer it free to a few families you work with and hear whether it helps. Would that be okay?
 
 ---
 
@@ -110,7 +110,7 @@ Keep them 20-40 seconds. No faces needed: screen record the summary card and use
 
 **Caption template:**
 
-> That letter is not as scary as it looks. Free beta in bio. A person checks every summary. Not legal, medical, or tax advice. #caregiver #caregiving #sandwichgeneration #adulting #paperwork
+> That letter is not as scary as it looks. Free beta in bio. Every summary shows the exact lines from the letter. Not legal, medical, or tax advice. #caregiver #caregiving #sandwichgeneration #adulting #paperwork
 
 ---
 
