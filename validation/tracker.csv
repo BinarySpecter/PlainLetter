@@ -1,0 +1,3 @@
+date,lead_id,source_channel,source_page,name,email,whose,letter_type,language,urgency,deadline_found,reply_sent_at,summary_useful,pay_intent_monthly,pay_intent_annual,preorder,shared_or_referred,deletion_due,notes
+2026-12-27,EX1,reddit,AgingParents,Example Lead,example@example.com,My parent,Medical bill or EOB,Spanish,high,2027-01-15,2026-12-27,Yes,Yes,No,No,Yes,2027-01-26,"Illustrative example row. Replace with real leads."
+2026-12-27,EX2,seo,/irs-cp2000-notice,Example Lead 2,example2@example.com,Myself,Tax notice,English,medium,2027-02-01,2026-12-27,Sort of,Maybe,Yes,Yes,No,2027-01-26,"Illustrative example row. Replace with real leads."

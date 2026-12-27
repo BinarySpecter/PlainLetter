@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms - PlainLetter</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: 'Instrument Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('fonts/instrument-sans-latin.woff2') format('woff2'); }
+    :root { color-scheme: light; --bg: #f4f5f0; --surface: #fbfcf9; --ink: #16211c; --muted: #546159; --line: #d5dad1; --accent: #b8452a; --accent-deep: #852c18; }
+    @media (prefers-color-scheme: dark) {
+      :root { color-scheme: dark; --bg: #0f1512; --surface: #161e19; --ink: #edf2ec; --muted: #a8b5ab; --line: #2a362e; --accent: #e67a5c; --accent-deep: #f09073; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Instrument Sans', 'Avenir Next', 'Segoe UI', system-ui, sans-serif; font-size: 16px; line-height: 1.62; }
+    .wrap { width: min(100% - 40px, 720px); margin: 0 auto; padding: 36px 0 64px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--line); margin-bottom: 34px; }
+    a { color: var(--accent-deep); text-underline-offset: 3px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
+    .mark { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: #fffaf6; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; transform: rotate(-3deg); }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 8px; }
+    .updated { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
+    h2 { font-size: 1.15rem; letter-spacing: -0.015em; margin: 30px 0 8px; }
+    p, li { color: var(--muted); }
+    p { margin: 0 0 12px; }
+    ul { margin: 0 0 12px; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    strong { color: var(--ink); }
+    .note { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 22px 0; font-size: 14.5px; }
+    footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">PL</span>PlainLetter</a>
+      <a href="index.html">Back to home</a>
+    </header>
+
+    <main>
+      <h1>Terms of use</h1>
+      <p class="updated">Last updated: December 2026. PlainLetter is in beta.</p>
+
+      <div class="note">
+        <strong>PlainLetter explains documents. It does not give legal, medical, tax, or financial advice.</strong> We help you understand what a letter says and what questions to ask. Decisions about paying, signing, appealing, or responding are yours, and you should confirm important details with the sender or a licensed professional.
+      </div>
+
+      <h2>What the service does</h2>
+      <p>You send us a photo or PDF of a letter, and we send back a plain-language summary that may include what the letter is, the amount, the deadline, suggested next steps, and quotes from the letter. During beta, every summary is reviewed by a person before it is sent.</p>
+
+      <h2>Limits and accuracy</h2>
+      <ul>
+        <li>AI and human review can make mistakes, and scanned letters can be hard to read. Always check the original letter before paying, mailing, or signing anything.</li>
+        <li>We do not review every page of long documents unless you ask. We may tell you when something is unclear instead of guessing.</li>
+        <li>We do not act as your lawyer, doctor, accountant, or tax preparer, and no professional relationship is created by using PlainLetter.</li>
+      </ul>
+
+      <h2>Emergencies and legal deadlines</h2>
+      <p>Do not rely on PlainLetter for emergencies or urgent legal matters such as court dates, eviction, deportation, or medical emergencies. Contact a lawyer, local legal aid, or emergency services right away.</p>
+
+      <h2>Your responsibilities</h2>
+      <ul>
+        <li>Only send letters that you have the right to share.</li>
+        <li>Do not send Social Security numbers, full bank or card numbers, or other information you do not want a reviewer to see.</li>
+        <li>Use the service for lawful, personal, or business purposes.</li>
+      </ul>
+
+      <h2>Beta service and billing</h2>
+      <p>During beta, summaries are free. We may introduce paid plans later, and we will tell you the price before charging you. The service is provided "as is" without warranties. To the fullest extent allowed by law, PlainLetter is not liable for indirect or consequential losses, missed deadlines, or decisions made based on a summary.</p>
+
+      <h2>Contact</h2>
+      <p>Questions about these terms? Email <a href="mailto:letters@plainletter.app">letters@plainletter.app</a>.</p>
+    </main>
+
+    <footer>
+      PlainLetter explains documents in plain language. It is not a law firm, a medical provider, or a tax adviser, and nothing here is legal, medical, or tax advice.
+    </footer>
+  </div>
+</body>
+</html>

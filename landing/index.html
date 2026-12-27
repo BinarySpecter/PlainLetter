@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlainLetter: Understand confusing bills and official letters</title>
+  <meta name="description" content="Snap a bill or official notice. Get what it means, the deadline, and your next step, in your family's language. Free human-reviewed summaries during beta.">
+  <meta property="og:title" content="PlainLetter: That confusing letter, understood in seconds">
+  <meta property="og:description" content="Snap a bill or official notice. Get what it means, the deadline, and your next step, in your family's language.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#f4f5f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1512" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="PlainLetter home">
+        <span class="brand-mark" aria-hidden="true">PL</span>
+        <span class="brand-name">PlainLetter</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#sample">See a sample</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="#intake">Send a letter</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO: asymmetric split. Copy left, real interactive sample preview right. -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title" class="h1">
+            <span class="h1-line">That confusing letter?</span>
+            <span class="h1-line">Understand it in seconds.</span>
+          </h1>
+          <p class="hero-sub">Snap a bill or official notice. Get what it means, the deadline, and your next step, in your family's language.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#intake">Send a letter</a>
+            <a class="btn btn-secondary" href="#sample">See a sample</a>
+          </div>
+        </div>
+
+        <!-- Sample preview: a working mini component, not a screenshot. -->
+        <div class="sample" id="sample" aria-labelledby="sample-title">
+          <div class="sample-head">
+            <h2 id="sample-title" class="sample-title">Sample summary</h2>
+            <span class="tag">Illustrative sample</span>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Sample letter types">
+            <button class="tab is-active" role="tab" id="tab-irs" aria-selected="true" aria-controls="panel-irs" tabindex="0" type="button">IRS notice</button>
+            <button class="tab" role="tab" id="tab-bill" aria-selected="false" aria-controls="panel-bill" tabindex="-1" type="button">Hospital bill</button>
+            <button class="tab" role="tab" id="tab-uscis" aria-selected="false" aria-controls="panel-uscis" tabindex="-1" type="button">USCIS notice</button>
+          </div>
+
+          <!-- Panel: IRS -->
+          <div class="sample-panel is-active" role="tabpanel" id="panel-irs" aria-labelledby="tab-irs">
+            <div class="sample-panel-inner">
+              <div class="doc-row">
+                <span class="doc-type">IRS CP2000 notice</span>
+                <span class="deadline-chip">Reply by March 14</span>
+              </div>
+              <p class="verdict">This is an IRS notice proposing <strong>$1,284</strong> in extra tax for 2023. It asks for a reply or payment by <strong>March 14</strong>.</p>
+              <div class="sample-block">
+                <h3>What it means</h3>
+                <p>A form from your employer or bank does not match the income on your 2023 return. You can agree and pay, or disagree and send back the response form with proof.</p>
+              </div>
+              <div class="sample-block">
+                <h3>Next steps</h3>
+                <ol class="steps-list">
+                  <li>Compare the notice with your 2023 return and the matching W-2 or 1099.</li>
+                  <li>If the numbers are right, pay by March 14 or apply for a payment plan.</li>
+                  <li>If they are wrong, send the response form and proof by March 14. Keep a copy.</li>
+                </ol>
+              </div>
+              <div class="sample-block">
+                <h3>If you miss it</h3>
+                <p>The IRS may send a bill with added interest and penalty.</p>
+              </div>
+              <blockquote class="source-quote">
+                <p>"We proposed changes to your 2023 Form 1040 because the income you reported does not match the information we received."</p>
+                <cite>From the letter, page 1</cite>
+              </blockquote>
+              <div class="sample-foot">
+                <span>Read aloud in English or Spanish</span>
+                <span class="sample-foot-action">Add deadline to calendar</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel: Hospital bill -->
+          <div class="sample-panel" role="tabpanel" id="panel-bill" aria-labelledby="tab-bill" hidden>
+            <div class="sample-panel-inner">
+              <div class="doc-row">
+                <span class="doc-type">Hospital bill after insurance</span>
+                <span class="deadline-chip">Pay by April 2</span>
+              </div>
+              <p class="verdict">This is a hospital bill for <strong>$1,180</strong> after insurance. It asks for payment by <strong>April 2</strong>, and one charge appears twice.</p>
+              <div class="sample-block">
+                <h3>What it means</h3>
+                <p>The hospital charged $6,840. Insurance paid $4,424 and an adjustment removed $1,236. The bill says you owe $1,180. The itemized list shows the same lab test on two lines.</p>
+              </div>
+              <div class="sample-block">
+                <h3>Next steps</h3>
+                <ol class="steps-list">
+                  <li>Ask the billing office for an itemized bill and compare it with your insurance EOB.</li>
+                  <li>Ask them to remove the duplicate lab charge before you pay.</li>
+                  <li>If the balance is still too high, ask for financial assistance or a payment plan.</li>
+                </ol>
+              </div>
+              <div class="sample-block">
+                <h3>If you miss it</h3>
+                <p>The account may go to collections, which can affect your credit and add fees.</p>
+              </div>
+              <blockquote class="source-quote">
+                <p>"Patient responsibility: $1,180.00. Lab test, basic panel: $212.00."</p>
+                <cite>From the letter, page 2</cite>
+              </blockquote>
+              <div class="sample-foot">
+                <span>Read aloud in English or Spanish</span>
+                <span class="sample-foot-action">Add deadline to calendar</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel: USCIS -->
+          <div class="sample-panel" role="tabpanel" id="panel-uscis" aria-labelledby="tab-uscis" hidden>
+            <div class="sample-panel-inner">
+              <div class="doc-row">
+                <span class="doc-type">USCIS Request for Evidence</span>
+                <span class="deadline-chip">Reply by May 1</span>
+              </div>
+              <p class="verdict">This is a USCIS Request for Evidence. It is <strong>not a denial</strong>, but it asks for missing documents by <strong>May 1</strong>.</p>
+              <div class="sample-block">
+                <h3>What it means</h3>
+                <p>USCIS is reviewing your pending application and wants more proof. If it does not receive the requested documents by May 1, your application may be denied.</p>
+              </div>
+              <div class="sample-block">
+                <h3>Next steps</h3>
+                <ol class="steps-list">
+                  <li>Read the list of missing documents on page 2.</li>
+                  <li>Collect the exact documents requested, with the names shown on the notice.</li>
+                  <li>Send copies that arrive by May 1 and keep your mailing receipt.</li>
+                </ol>
+              </div>
+              <div class="sample-block">
+                <h3>If you miss it</h3>
+                <p>USCIS may decide your case with the evidence it already has, usually a denial.</p>
+              </div>
+              <blockquote class="source-quote">
+                <p>"You must respond to this request by May 1. Failure to do so may result in the denial of your application."</p>
+                <cite>From the letter, page 1</cite>
+              </blockquote>
+              <div class="sample-foot">
+                <span>Read aloud in English or Spanish</span>
+                <span class="sample-foot-action">Add deadline to calendar</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="sample-disclaimer">Sample only. PlainLetter explains documents. It does not give legal, medical, or tax advice.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST STRIP: directly under hero, never inside it. -->
+    <section class="trust" aria-label="How PlainLetter handles your letter">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <strong>Checked by a person</strong>
+          <span>Every beta summary is reviewed before it is sent.</span>
+        </div>
+        <div class="trust-item">
+          <strong>Deleted after 30 days</strong>
+          <span>Or sooner, if you ask us to delete it.</span>
+        </div>
+        <div class="trust-item">
+          <strong>Never used for training</strong>
+          <span>Your letter is not used to train AI models.</span>
+        </div>
+        <div class="trust-item">
+          <strong>10+ languages</strong>
+          <span>English, Spanish, Chinese, Vietnamese, and more.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS: steps list left, summary contents panel right. -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <h2 id="how-title" class="h2">From mailbox to next step.</h2>
+        <p class="section-intro">During beta, send us the letter that confuses you. A person checks the summary, then we email it back within 24 hours.</p>
+
+        <div class="how-grid">
+          <div class="steps">
+            <div class="step">
+              <h3>Snap it</h3>
+              <p>Take a photo or upload a PDF. One letter at a time, up to 10 pages. Black out Social Security and full account numbers first.</p>
+            </div>
+            <div class="step">
+              <h3>We read it</h3>
+              <p>We pull out who sent it, what they want, the amount, and the deadline. Every date and amount links back to the exact line on your letter.</p>
+            </div>
+            <div class="step">
+              <h3>Act on it</h3>
+              <p>You get a short summary, three next steps, a calendar reminder, and a version you can read aloud or share with family.</p>
+            </div>
+          </div>
+
+          <aside class="inside" aria-labelledby="inside-title">
+            <h3 id="inside-title">Inside every summary</h3>
+            <dl>
+              <div>
+                <dt>The short answer</dt>
+                <dd>What this letter is and what it wants, in one line.</dd>
+              </div>
+              <div>
+                <dt>Money and obligations</dt>
+                <dd>The amount, who it is owed to, and what happens if it waits.</dd>
+              </div>
+              <div>
+                <dt>The deadline</dt>
+                <dd>A clear date, a countdown, and a calendar file.</dd>
+              </div>
+              <div>
+                <dt>Three next steps</dt>
+                <dd>Plain actions, plus a phone script or reply draft when useful.</dd>
+              </div>
+              <div>
+                <dt>The evidence</dt>
+                <dd>Each key fact is tied to the exact line on your letter.</dd>
+              </div>
+              <div>
+                <dt>Your language</dt>
+                <dd>A written summary and a read-aloud version for family members.</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHO IT'S FOR: 4-cell bento with photo, stat, list, language. -->
+    <section class="section section-tight-top" id="who" aria-labelledby="who-title">
+      <div class="container">
+        <h2 id="who-title" class="h2">Built for the family paperwork pile.</h2>
+        <p class="section-intro">Most letters are written for offices, not for the people who have to answer them. PlainLetter sits on your side of the kitchen table.</p>
+
+        <div class="bento">
+          <article class="tile tile-stat" aria-labelledby="stat-title">
+            <p class="stat-number">63M</p>
+            <h3 id="stat-title">Americans are family caregivers.</h3>
+            <p>Nearly 1 in 4 adults manages someone else's bills, appointments, and mail. That is who PlainLetter is for.</p>
+            <p class="cite">Source: AARP and National Alliance for Caregiving, Caregiving in the US 2025.</p>
+          </article>
+
+          <article class="tile tile-photo" aria-labelledby="photo-title">
+            <img src="img/desk-documents.jpg" width="1600" height="1067" loading="lazy" alt="A pile of receipts, bills, and papers spread across a white desk.">
+            <div class="tile-body">
+              <h3 id="photo-title">The pile is real</h3>
+              <p>A letter arrives, it looks official, and nobody at the table knows what it wants. That is the moment we built for.</p>
+            </div>
+          </article>
+
+          <article class="tile tile-types" aria-labelledby="types-title">
+            <h3 id="types-title">Letters we handle</h3>
+            <ul class="letter-types">
+              <li>IRS and state tax notices</li>
+              <li>Medical bills and EOBs</li>
+              <li>Insurance denials</li>
+              <li>Medicaid and SNAP letters</li>
+              <li>USCIS notices</li>
+              <li>Utility, rent, and debt letters</li>
+            </ul>
+          </article>
+
+          <article class="tile tile-lang" aria-labelledby="lang-title">
+            <h3 id="lang-title">In your family's language</h3>
+            <p>Summaries and read-aloud in English, Spanish, Vietnamese, Chinese, Tagalog, Korean, Arabic, and Hindi.</p>
+            <p class="tile-note">Need another language? Ask us and we will try.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING: copy left, stacked plan rows right. -->
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="container pricing-grid">
+        <div>
+          <h2 id="pricing-title" class="h2">Free while we test. Fair when it ships.</h2>
+          <p class="section-intro">PlainLetter is in beta. Send a letter and a person reviews it, free. When the app opens, pricing stays simple and you can cancel anytime.</p>
+          <p class="pricing-note">Beta users can lock in the founding price at $59 a year. No card today.</p>
+        </div>
+
+        <div class="plans">
+          <div class="plan">
+            <div class="plan-head">
+              <h3>Free</h3>
+              <p class="price"><span class="price-amount">$0</span></p>
+            </div>
+            <p class="plan-sub">For the occasional confusing letter.</p>
+            <ul class="plan-list">
+              <li>2 letters a month</li>
+              <li>Plain summary by email</li>
+              <li>Deadline and three next steps</li>
+              <li>English or Spanish</li>
+            </ul>
+          </div>
+
+          <div class="plan plan-featured">
+            <div class="plan-head">
+              <h3>Family <span class="plan-tag">Founding price</span></h3>
+              <p class="price"><span class="price-amount">$9.99</span><span class="price-period"> / month</span></p>
+            </div>
+            <p class="plan-sub">Or $59 a year. Covers up to 5 family members.</p>
+            <ul class="plan-list">
+              <li>Up to 5 family members</li>
+              <li>All languages with read-aloud</li>
+              <li>Deadline reminders and calendar files</li>
+              <li>Shared summaries for siblings and caregivers</li>
+            </ul>
+          </div>
+
+          <p class="plans-foot">Start with a free beta review. <a href="#intake" class="text-link">Send a letter</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ: accordion. -->
+    <section class="section section-tight-top" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <h2 id="faq-title" class="h2">Questions people ask before sending a letter.</h2>
+
+        <div class="faq">
+          <details open>
+            <summary>Is my letter private?</summary>
+            <p>Yes. We use your letter only to prepare your summary. During beta a person reviews it, then it is deleted within 30 days or sooner if you ask. We do not use your letter or your identity to train AI models.</p>
+          </details>
+          <details>
+            <summary>Is this legal, medical, or tax advice?</summary>
+            <p>No. PlainLetter explains what a document says and suggests questions to ask. For legal, medical, or tax decisions, confirm with the sender or a licensed professional. If a letter involves court, eviction, deportation, or a medical emergency, contact a lawyer or local legal aid right away.</p>
+          </details>
+          <details>
+            <summary>How accurate is it?</summary>
+            <p>We only report amounts, dates, and obligations that we can tie to a line on your letter, and we show you that line. If something is hard to read or unclear, we say so instead of guessing. Always check the original letter before paying or mailing anything.</p>
+          </details>
+          <details>
+            <summary>What languages do you support?</summary>
+            <p>Summaries are available in English, Spanish, Vietnamese, Chinese (Simplified), Tagalog, Korean, Arabic, and Hindi, with more on the way. Ask for another language and we will try.</p>
+          </details>
+          <details>
+            <summary>What kind of letters can I send?</summary>
+            <p>Tax notices, medical bills and insurance statements (EOBs), insurance denials, Medicaid, SNAP, and other benefits letters, USCIS notices, utility and phone bills, rent and lease letters, and debt collection letters. If you are not sure, send it and we will tell you what it is.</p>
+          </details>
+          <details>
+            <summary>Do I need an account or an app?</summary>
+            <p>No. Send a photo or PDF from this page or by email. During beta we reply with a plain summary to your email within 24 hours. No app, no password, no credit card.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTAKE: beta concierge form. -->
+    <section class="section section-tight-top" id="intake" aria-labelledby="intake-title">
+      <div class="container">
+        <div class="intake-band">
+          <div class="intake-copy">
+            <img class="intake-photo" src="img/woman-letter.jpg" width="1400" height="933" loading="lazy" alt="A person sorting envelopes at a wooden table beside a laptop and a bowl of cashews.">
+            <h2 id="intake-title" class="h2">Send us the letter that confuses you.</h2>
+            <p>During beta, a real person checks every summary before it goes out. We reply by email within 24 hours. It is free.</p>
+            <ul class="intake-points">
+              <li>Free human review during beta</li>
+              <li>Reply within 24 hours</li>
+              <li>Deleted within 30 days</li>
+            </ul>
+          </div>
+
+          <div class="form-card">
+            <form id="letterForm" action="#" method="post" enctype="multipart/form-data" novalidate>
+              <input type="hidden" name="_subject" value="New PlainLetter beta request">
+              <div class="hp-field" aria-hidden="true">
+                <label for="company">Leave this field empty</label>
+                <input id="company" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="name">Your name</label>
+                  <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+                  <p class="field-error" id="name-error" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-error">
+                  <p class="field-error" id="email-error" hidden></p>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="whose">Whose letter is it?</label>
+                  <select id="whose" name="whose" required>
+                    <option value="">Choose one</option>
+                    <option>My parent</option>
+                    <option>Myself</option>
+                    <option>Another family member</option>
+                  </select>
+                  <p class="field-error" id="whose-error" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="letterType">Type of letter</label>
+                  <select id="letterType" name="letter_type" required>
+                    <option value="">Choose one</option>
+                    <option>Not sure</option>
+                    <option>Tax notice</option>
+                    <option>Medical bill or EOB</option>
+                    <option>Insurance denial</option>
+                    <option>Medicaid or benefits letter</option>
+                    <option>Immigration notice</option>
+                    <option>Utility, rent, or debt letter</option>
+                    <option>Something else</option>
+                  </select>
+                  <p class="field-error" id="letterType-error" hidden></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="language">Explain it in</label>
+                <select id="language" name="language" required>
+                  <option value="">Choose one</option>
+                  <option>English</option>
+                  <option>Spanish</option>
+                  <option>Vietnamese</option>
+                  <option>Chinese (Simplified)</option>
+                  <option>Tagalog</option>
+                  <option>Korean</option>
+                  <option>Arabic</option>
+                  <option>Hindi</option>
+                  <option>Another language</option>
+                </select>
+                <p class="field-error" id="language-error" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="letterFile">Upload the letter</label>
+                <input id="letterFile" name="letter" type="file" accept="image/*,.pdf,application/pdf" required aria-describedby="file-help file-error">
+                <p class="field-help" id="file-help">JPG, PNG, or PDF up to 10 MB. Black out Social Security and full account numbers first.</p>
+                <p class="field-error" id="file-error" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="notes">Anything we should know? <span class="optional">Optional</span></label>
+                <textarea id="notes" name="notes" rows="3" placeholder="For example: I already paid part of it, or I am not sure if this is a real bill."></textarea>
+              </div>
+
+              <div class="field field-check">
+                <input id="consent" name="consent" type="checkbox" required aria-describedby="consent-error">
+                <label for="consent">I agree that PlainLetter may use this letter to prepare my summary. During beta a person reviews it, and it is deleted within 30 days.</label>
+                <p class="field-error" id="consent-error" hidden></p>
+              </div>
+
+              <button class="btn btn-primary btn-block" type="submit">Send a letter</button>
+              <p class="form-meta">We reply by email within 24 hours. PlainLetter explains documents. It is not legal, medical, or tax advice.</p>
+              <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
+              <noscript><p class="form-meta">JavaScript is off, so this form will not send. Email your letter to letters@plainletter.app instead.</p></noscript>
+            </form>
+
+            <div class="form-success" id="formSuccess" hidden>
+              <h3>Got it. Your letter is in the queue.</h3>
+              <p>We will email your plain summary within 24 hours. If you remember something important, reply to that email.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <a class="brand" href="#top" aria-label="PlainLetter home">
+            <span class="brand-mark" aria-hidden="true">PL</span>
+            <span class="brand-name">PlainLetter</span>
+          </a>
+          <p>Plain summaries for the paperwork families actually receive.</p>
+        </div>
+        <nav class="foot-links" aria-label="Footer">
+          <a href="#how">How it works</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+        </nav>
+      </div>
+      <p class="foot-disclaimer">PlainLetter explains documents in plain language. It is not a law firm, a medical provider, or a tax adviser, and nothing on this site is legal, medical, or tax advice. Always check the original document before paying or mailing anything.</p>
+      <div class="foot-bottom">
+        <span>© 2026 PlainLetter. All rights reserved.</span>
+        <span>Contact: <a href="mailto:letters@plainletter.app">letters@plainletter.app</a></span>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">Switch to dark mode</button>
+        <span>Photos: kaboompics on Pexels.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
