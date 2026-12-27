@@ -8,7 +8,9 @@ Live checklist for the 14-day concierge test. Tick items as they ship. Do not bu
 
 - [x] Landing page with working sample tabs, theme toggle, and validated intake form ([landing/index.html](landing/index.html))
 - [x] Privacy and terms pages ([landing/privacy.html](landing/privacy.html), [landing/terms.html](landing/terms.html))
+- [x] Warm, caregiver-focused landing page refresh: empathy section with a family share preview and native-script language chips, warmer neutrals and soft layered cards, plainer and kinder copy, reassurance beside the intake form
 - [x] 10 Priority 1 guide pages under [landing/resources/](landing/resources/) with FAQ JSON-LD, official sources, illustrative samples, disclaimers, and "Send a letter" CTAs
+- [x] Warmer guide copy: per-letter reassurance notes, friendlier CTA invitations, and FAQ wording kept in sync with the FAQPage JSON-LD
 - [x] Resources index page and internal links ([landing/resources/index.html](landing/resources/index.html))
 - [x] Source attribution in the intake form (`source_page` and `source_channel` hidden fields, filled from `?source=` or referrer) in [landing/app.js](landing/app.js)
 - [x] `landing/sitemap.xml` and `landing/robots.txt`
@@ -54,6 +56,12 @@ Live checklist for the 14-day concierge test. Tick items as they ship. Do not bu
 - No automated AI pipeline
 - No Spanish pages yet (Priority 1 English pages first, then localize the top 12 from [seo/seo-pages.md](seo/seo-pages.md))
 - No Priority 2 to 6 pages until the first 10 have real traffic data
+
+## Known follow-ups (not blocking the validation test)
+
+- Mobile navigation: below 960px the primary nav links are hidden, leaving the brand and "Send a letter" in the header plus footer links. A small accessible menu would improve guide discovery on phones.
+- Real translated sample summaries and recorded read-aloud audio for the top languages, instead of language chips only.
+- Usability check of the intake wording with 3 to 5 caregivers before expanding the app.
 
 ## Next SEO batch (after the test is running)
 

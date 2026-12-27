@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PlainLetter: Understand confusing bills and official letters</title>
   <meta name="description" content="Snap a bill or official notice. Get what it means, the deadline, and your next step, in your family's language. Free human-reviewed summaries during beta.">
-  <meta property="og:title" content="PlainLetter: That confusing letter, understood in seconds">
+  <meta property="og:title" content="PlainLetter: You don't have to decode it alone">
   <meta property="og:description" content="Snap a bill or official notice. Get what it means, the deadline, and your next step, in your family's language.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#f4f5f0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0f1512" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10140f" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
@@ -35,13 +35,14 @@
   </header>
 
   <main id="main">
-    <!-- HERO: asymmetric split. Copy left, real interactive sample preview right. -->
+    <!-- HERO: asymmetric split. Copy left, working interactive sample preview right. -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
+          <p class="hero-kicker">For families and caregivers</p>
           <h1 id="hero-title" class="h1">
-            <span class="h1-line">That confusing letter?</span>
-            <span class="h1-line">Understand it in seconds.</span>
+            <span class="h1-line">You don't have to</span>
+            <span class="h1-line">decode it alone.</span>
           </h1>
           <p class="hero-sub">Snap a bill or official notice. Get what it means, the deadline, and your next step, in your family's language.</p>
           <div class="hero-actions">
@@ -168,7 +169,7 @@
             </div>
           </div>
 
-          <p class="sample-disclaimer">Sample only. PlainLetter explains documents. It does not give legal, medical, or tax advice.</p>
+          <p class="sample-disclaimer">Example only. Amounts, dates, and quotes are made up to show how a summary looks. PlainLetter explains documents and does not give legal, medical, or tax advice.</p>
         </div>
       </div>
     </section>
@@ -177,45 +178,119 @@
     <section class="trust" aria-label="How PlainLetter handles your letter">
       <div class="container trust-grid">
         <div class="trust-item">
-          <strong>Checked by a person</strong>
-          <span>Every beta summary is reviewed before it is sent.</span>
+          <strong>A real person reads every letter</strong>
+          <span>During beta, a person checks each summary before it is sent.</span>
         </div>
         <div class="trust-item">
-          <strong>Deleted after 30 days</strong>
-          <span>Or sooner, if you ask us to delete it.</span>
+          <strong>Deleted within 30 days</strong>
+          <span>Or sooner if you ask. Your letter is never used to train AI.</span>
         </div>
         <div class="trust-item">
-          <strong>Never used for training</strong>
-          <span>Your letter is not used to train AI models.</span>
+          <strong>Your family's language</strong>
+          <span>10+ languages with read-aloud, including English, Spanish, Vietnamese, and Chinese.</span>
         </div>
         <div class="trust-item">
-          <strong>10+ languages</strong>
-          <span>English, Spanish, Chinese, Vietnamese, and more.</span>
+          <strong>No app. No password.</strong>
+          <span>We reply by email within 24 hours. No card needed during beta.</span>
         </div>
       </div>
     </section>
 
-    <!-- HOW IT WORKS: steps list left, summary contents panel right. -->
-    <section class="section" id="how" aria-labelledby="how-title">
+    <!-- WHO IT'S FOR: warm empathy band with photo, two family stories, language chips, and a share card. -->
+    <section class="section section-empathy" id="who" aria-labelledby="who-title">
       <div class="container">
-        <h2 id="how-title" class="h2">From mailbox to next step.</h2>
-        <p class="section-intro">During beta, send us the letter that confuses you. A person checks the summary, then we email it back within 24 hours.</p>
+        <div class="empathy-band">
+          <div class="empathy-visual">
+            <figure class="empathy-figure">
+              <img src="img/woman-letter.jpg" width="1400" height="933" loading="lazy" alt="A person sorting envelopes at a wooden table beside a laptop, a bowl of cashews, and yellow flowers.">
+            </figure>
+            <aside class="share-card" aria-label="Example of a shared family summary">
+              <div class="share-card-head">
+                <span class="share-label">Family plan preview</span>
+                <span class="share-tag">Example</span>
+              </div>
+              <p class="share-title">Mom's hospital bill</p>
+              <dl class="share-rows">
+                <div class="share-row">
+                  <dt>Read aloud</dt>
+                  <dd>Tiếng Việt</dd>
+                </div>
+                <div class="share-row">
+                  <dt>Deadline</dt>
+                  <dd>April 2, added to the family calendar</dd>
+                </div>
+                <div class="share-row">
+                  <dt>Shared with</dt>
+                  <dd>Your sister and brother</dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
 
-        <div class="how-grid">
-          <div class="steps">
-            <div class="step">
-              <h3>Snap it</h3>
-              <p>Take a photo or upload a PDF. One letter at a time, up to 10 pages. Black out Social Security and full account numbers first.</p>
+          <div class="empathy-copy">
+            <h2 id="who-title" class="h2">Built for the family paperwork pile.</h2>
+            <p class="section-intro">Most letters are written for offices, not for the people who have to answer them. PlainLetter sits on your side of the kitchen table.</p>
+
+            <div class="empathy-stories">
+              <div class="story">
+                <h3>The adult child holding a folder of mom's letters</h3>
+                <p>You live a few hours away, and the notices keep coming. We help you see what needs attention first, and what can wait.</p>
+              </div>
+              <div class="story">
+                <h3>The family where English isn't the first language</h3>
+                <p>The letter is in English. The conversation at home is not. Read the summary in your family's language, or listen to it read aloud together.</p>
+              </div>
             </div>
-            <div class="step">
-              <h3>We read it</h3>
-              <p>We pull out who sent it, what they want, the amount, and the deadline. Every date and amount links back to the exact line on your letter.</p>
-            </div>
-            <div class="step">
-              <h3>Act on it</h3>
-              <p>You get a short summary, three next steps, a calendar reminder, and a version you can read aloud or share with family.</p>
+
+            <div class="lang-block">
+              <h3 class="lang-title">Summaries and read-aloud in 10+ languages</h3>
+              <ul class="lang-chips" aria-label="Languages available">
+                <li lang="en">English</li>
+                <li lang="es">Español</li>
+                <li lang="vi">Tiếng Việt</li>
+                <li lang="zh-Hans">中文</li>
+                <li lang="tl">Tagalog</li>
+                <li lang="ko">한국어</li>
+                <li lang="ar" dir="rtl">العربية</li>
+                <li lang="hi">हिन्दी</li>
+              </ul>
+              <p class="lang-note">Need another language? Ask us and we will try.</p>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS: numbered steps left, summary contents panel right. -->
+    <section class="section section-how" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <h2 id="how-title" class="h2">From mailbox to next step.</h2>
+        <p class="section-intro">Send us the letter that confuses you. A real person checks the summary, then we email it back within 24 hours.</p>
+
+        <div class="how-grid">
+          <ol class="steps">
+            <li class="step">
+              <span class="step-num" aria-hidden="true">1</span>
+              <div class="step-body">
+                <h3>Snap it</h3>
+                <p>Take a photo or upload a PDF. One letter at a time, up to 10 pages. Black out Social Security and full account numbers first.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">2</span>
+              <div class="step-body">
+                <h3>We read it</h3>
+                <p>We pull out who sent it, what they want, the amount, and the deadline. Every date and amount links back to the exact line on your letter.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">3</span>
+              <div class="step-body">
+                <h3>Act on it</h3>
+                <p>You get a short summary, three next steps, a calendar reminder, and a version you can read aloud or share with family.</p>
+              </div>
+            </li>
+          </ol>
 
           <aside class="inside" aria-labelledby="inside-title">
             <h3 id="inside-title">Inside every summary</h3>
@@ -245,35 +320,19 @@
                 <dd>A written summary and a read-aloud version for family members.</dd>
               </div>
             </dl>
+            <p class="inside-foot">Free during beta. A person checks every summary before it is sent.</p>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- WHO IT'S FOR: 4-cell bento with photo, stat, list, language. -->
-    <section class="section section-tight-top" id="who" aria-labelledby="who-title">
+    <!-- LETTERS AND STAT: asymmetric two-column. Cards left, letter list and urgent note right. -->
+    <section class="section section-letters" id="letters" aria-labelledby="letters-title">
       <div class="container">
-        <h2 id="who-title" class="h2">Built for the family paperwork pile.</h2>
-        <p class="section-intro">Most letters are written for offices, not for the people who have to answer them. PlainLetter sits on your side of the kitchen table.</p>
-
-        <div class="bento">
-          <article class="tile tile-stat" aria-labelledby="stat-title">
-            <p class="stat-number">63M</p>
-            <h3 id="stat-title">Americans are family caregivers.</h3>
-            <p>Nearly 1 in 4 adults manages someone else's bills, appointments, and mail. That is who PlainLetter is for.</p>
-            <p class="cite">Source: AARP and National Alliance for Caregiving, Caregiving in the US 2025.</p>
-          </article>
-
-          <article class="tile tile-photo" aria-labelledby="photo-title">
-            <img src="img/desk-documents.jpg" width="1600" height="1067" loading="lazy" alt="A pile of receipts, bills, and papers spread across a white desk.">
-            <div class="tile-body">
-              <h3 id="photo-title">The pile is real</h3>
-              <p>A letter arrives, it looks official, and nobody at the table knows what it wants. That is the moment we built for.</p>
-            </div>
-          </article>
-
-          <article class="tile tile-types" aria-labelledby="types-title">
-            <h3 id="types-title">Letters we handle</h3>
+        <div class="care-grid">
+          <div class="care-main">
+            <h2 id="letters-title" class="h2">Letters we can help you understand.</h2>
+            <p class="section-intro">If you are not sure what a letter is, send it anyway. We will tell you what it is and what it asks for.</p>
             <ul class="letter-types">
               <li>IRS and state tax notices</li>
               <li>Medical bills and EOBs</li>
@@ -282,23 +341,35 @@
               <li>USCIS notices</li>
               <li>Utility, rent, and debt letters</li>
             </ul>
-          </article>
+            <div class="urgent-note">
+              <h3>If it is urgent</h3>
+              <p>Court papers, eviction, deportation, a tax levy, a utility shutoff, or a medical emergency need help right away. Please contact a lawyer, legal aid, or 911. PlainLetter explains documents and does not give legal, medical, or tax advice.</p>
+            </div>
+          </div>
 
-          <article class="tile tile-lang" aria-labelledby="lang-title">
-            <h3 id="lang-title">In your family's language</h3>
-            <p>Summaries and read-aloud in English, Spanish, Vietnamese, Chinese, Tagalog, Korean, Arabic, and Hindi.</p>
-            <p class="tile-note">Need another language? Ask us and we will try.</p>
-          </article>
+          <div class="care-side">
+            <article class="stat-card" aria-labelledby="stat-title">
+              <p class="stat-number">63M</p>
+              <h3 id="stat-title">Americans are family caregivers.</h3>
+              <p>Nearly 1 in 4 adults manages someone else's bills, appointments, and mail. That is who PlainLetter is for.</p>
+              <p class="cite">Source: AARP and National Alliance for Caregiving, Caregiving in the US 2025.</p>
+            </article>
+
+            <figure class="care-photo">
+              <img src="img/desk-documents.jpg" width="1600" height="1067" loading="lazy" alt="A pile of receipts, bills, and papers spread across a white desk.">
+              <figcaption>The pile is real. A letter arrives, it looks official, and nobody at the table knows what it wants. That is the moment we built for.</figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- PRICING: copy left, stacked plan rows right. -->
+    <!-- PRICING: copy left, two plan cards right. -->
     <section class="section" id="pricing" aria-labelledby="pricing-title">
       <div class="container pricing-grid">
         <div>
           <h2 id="pricing-title" class="h2">Free while we test. Fair when it ships.</h2>
-          <p class="section-intro">PlainLetter is in beta. Send a letter and a person reviews it, free. When the app opens, pricing stays simple and you can cancel anytime.</p>
+          <p class="section-intro">PlainLetter is in beta. Send a letter and a real person reviews it, free. When the app opens, pricing stays simple, and you can cancel anytime.</p>
           <p class="pricing-note">Beta users can lock in the founding price at $59 a year. No card today.</p>
         </div>
 
@@ -332,35 +403,40 @@
           </div>
 
           <p class="plans-foot">Start with a free beta review. <a href="#intake" class="text-link">Send a letter</a></p>
+          <p class="plans-reassure">No card during beta. A real person reads every letter. You hear back within 24 hours.</p>
         </div>
       </div>
     </section>
 
     <!-- FAQ: accordion. -->
-    <section class="section section-tight-top" id="faq" aria-labelledby="faq-title">
+    <section class="section section-faq" id="faq" aria-labelledby="faq-title">
       <div class="container">
         <h2 id="faq-title" class="h2">Questions people ask before sending a letter.</h2>
 
         <div class="faq">
           <details open>
             <summary>Is my letter private?</summary>
-            <p>Yes. We use your letter only to prepare your summary. During beta a person reviews it, then it is deleted within 30 days or sooner if you ask. We do not use your letter or your identity to train AI models.</p>
+            <p>Yes. We use your letter only to prepare your summary. During beta a person reviews it, then we delete it within 30 days, or sooner if you ask. We never use your letter or your identity to train AI models.</p>
           </details>
           <details>
             <summary>Is this legal, medical, or tax advice?</summary>
-            <p>No. PlainLetter explains what a document says and suggests questions to ask. For legal, medical, or tax decisions, confirm with the sender or a licensed professional. If a letter involves court, eviction, deportation, or a medical emergency, contact a lawyer or local legal aid right away.</p>
+            <p>No. PlainLetter explains what a document says and suggests questions to ask. For legal, medical, or tax decisions, confirm with the sender or a licensed professional.</p>
+          </details>
+          <details>
+            <summary>What if the letter is urgent?</summary>
+            <p>If a letter is about court, eviction, deportation, a tax levy, a utility shutoff, or a medical emergency, please contact a lawyer, legal aid, or 911 right away. PlainLetter is not an emergency service. For legal, medical, or tax decisions, talk with a licensed professional.</p>
           </details>
           <details>
             <summary>How accurate is it?</summary>
-            <p>We only report amounts, dates, and obligations that we can tie to a line on your letter, and we show you that line. If something is hard to read or unclear, we say so instead of guessing. Always check the original letter before paying or mailing anything.</p>
+            <p>We only report amounts, dates, and obligations that we can point to on your letter, and we show you that line. If something is blurry or unclear, we say so instead of guessing. Always check the original letter before paying or mailing anything.</p>
           </details>
           <details>
             <summary>What languages do you support?</summary>
-            <p>Summaries are available in English, Spanish, Vietnamese, Chinese (Simplified), Tagalog, Korean, Arabic, and Hindi, with more on the way. Ask for another language and we will try.</p>
+            <p>Summaries and read-aloud are available in English, Spanish, Vietnamese, Chinese (Simplified), Tagalog, Korean, Arabic, and Hindi, with more on the way. Ask for another language and we will try.</p>
           </details>
           <details>
             <summary>What kind of letters can I send?</summary>
-            <p>Tax notices, medical bills and insurance statements (EOBs), insurance denials, Medicaid, SNAP, and other benefits letters, USCIS notices, utility and phone bills, rent and lease letters, and debt collection letters. If you are not sure, send it and we will tell you what it is.</p>
+            <p>Tax notices, medical bills and insurance statements (EOBs), insurance denials, Medicaid, SNAP, and other benefits letters, USCIS notices, utility and phone bills, rent and lease letters, and debt collection letters. If you are not sure what you have, send it and we will tell you.</p>
           </details>
           <details>
             <summary>Do I need an account or an app?</summary>
@@ -370,19 +446,28 @@
       </div>
     </section>
 
-    <!-- INTAKE: beta concierge form. -->
-    <section class="section section-tight-top" id="intake" aria-labelledby="intake-title">
+    <!-- INTAKE: beta concierge form in a warm band. -->
+    <section class="section section-intake" id="intake" aria-labelledby="intake-title">
       <div class="container">
         <div class="intake-band">
           <div class="intake-copy">
-            <img class="intake-photo" src="img/woman-letter.jpg" width="1400" height="933" loading="lazy" alt="A person sorting envelopes at a wooden table beside a laptop and a bowl of cashews.">
             <h2 id="intake-title" class="h2">Send us the letter that confuses you.</h2>
-            <p>During beta, a real person checks every summary before it goes out. We reply by email within 24 hours. It is free.</p>
+            <p>During beta, a real person checks every summary before it goes out. We reply by email within 24 hours, and it is free.</p>
             <ul class="intake-points">
-              <li>Free human review during beta</li>
+              <li>A real person reads every letter</li>
               <li>Reply within 24 hours</li>
-              <li>Deleted within 30 days</li>
+              <li>Deleted within 30 days, or sooner if you ask</li>
+              <li>No app. No password. No card during beta.</li>
             </ul>
+            <div class="next-card">
+              <h3>What happens after you send it</h3>
+              <ol>
+                <li>You upload a photo or PDF of the letter.</li>
+                <li>A person reads it and writes your plain summary.</li>
+                <li>You get an email within 24 hours with the deadline and next steps.</li>
+              </ol>
+            </div>
+            <p class="intake-note">You don't need every paper in order. Start with the letter that worries you most.</p>
           </div>
 
           <div class="form-card">
@@ -398,12 +483,12 @@
               <div class="field-row">
                 <div class="field">
                   <label for="name">Your name</label>
-                  <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+                  <input id="name" name="name" type="text" autocomplete="name" placeholder="First name is fine" required aria-describedby="name-error">
                   <p class="field-error" id="name-error" hidden></p>
                 </div>
                 <div class="field">
                   <label for="email">Email</label>
-                  <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-error">
+                  <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="email-error">
                   <p class="field-error" id="email-error" hidden></p>
                 </div>
               </div>
@@ -420,7 +505,7 @@
                   <p class="field-error" id="whose-error" hidden></p>
                 </div>
                 <div class="field">
-                  <label for="letterType">Type of letter</label>
+                  <label for="letterType">What kind of letter is it?</label>
                   <select id="letterType" name="letter_type" required>
                     <option value="">Choose one</option>
                     <option>Not sure</option>
@@ -437,7 +522,7 @@
               </div>
 
               <div class="field">
-                <label for="language">Explain it in</label>
+                <label for="language">What language should we use?</label>
                 <select id="language" name="language" required>
                   <option value="">Choose one</option>
                   <option>English</option>
@@ -456,7 +541,7 @@
               <div class="field">
                 <label for="letterFile">Upload the letter</label>
                 <input id="letterFile" name="letter" type="file" accept="image/*,.pdf,application/pdf" required aria-describedby="file-help letterFile-error">
-                <p class="field-help" id="file-help">JPG, PNG, or PDF up to 10 MB. Black out Social Security and full account numbers first.</p>
+                <p class="field-help" id="file-help">JPG, PNG, or PDF up to 10 MB. Before you upload, black out Social Security and full account numbers.</p>
                 <p class="field-error" id="letterFile-error" hidden></p>
               </div>
 
@@ -479,7 +564,7 @@
 
             <div class="form-success" id="formSuccess" hidden>
               <h3>Got it. Your letter is in the queue.</h3>
-              <p>We will email your plain summary within 24 hours. If you remember something important, reply to that email.</p>
+              <p>We will email your plain summary within 24 hours. If you remember something important, just reply to that email.</p>
             </div>
           </div>
         </div>
