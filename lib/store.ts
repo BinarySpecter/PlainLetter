@@ -103,7 +103,7 @@ function blobPathname(collection: string, id: string): string {
 
 async function blobGet<T>(collection: string, id: string): Promise<T | null> {
   const pathname = blobPathname(collection, id);
-  const result = await get(pathname, { access: "private" }).catch((error) => {
+  const result = await get(pathname, { access: "private", useCache: false }).catch((error) => {
     if (isNotFoundError(error)) return null;
     throw error;
   });
