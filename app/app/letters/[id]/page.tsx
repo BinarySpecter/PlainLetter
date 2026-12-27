@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { DeleteLetterButton } from "@/components/delete-letter-button";
 import { FeedbackButtons } from "@/components/feedback-buttons";
 import { ReadAloud } from "@/components/read-aloud";
+import { SharePanel } from "@/components/share-panel";
 import { getCurrentFamily, requireUser } from "@/lib/auth";
 import { getLetterBundle } from "@/lib/letters";
 import { DISCLAIMER } from "@/lib/options";
@@ -483,17 +484,15 @@ export default async function LetterSummaryPage({ params }: PageProps) {
         />
       </section>
 
-      <section
-        className={`card ${styles.sharePlaceholder}`}
-        aria-labelledby="share-title"
-      >
-        <h2 id="share-title" className={styles.sectionTitle}>
-          Share this summary
-        </h2>
-        <p className="card-text">
-          Share controls for family members will be added in the next update.
-        </p>
-      </section>
+      <SharePanel
+        letterId={letter.id}
+        deadlines={deadlines.map((deadline) => ({
+          id: deadline.id,
+          title: deadline.title,
+          date: deadline.date,
+          done: deadline.done,
+        }))}
+      />
 
       <p className="note">{DISCLAIMER}</p>
     </div>

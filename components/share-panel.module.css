@@ -1,0 +1,137 @@
+.panel {
+  display: grid;
+  gap: 18px;
+  background: var(--bg-warm);
+}
+.head {
+  display: grid;
+  gap: 6px;
+}
+.title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.intro {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 60ch;
+}
+.createRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.note {
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+  max-width: 56ch;
+}
+.newLink {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.copyRow {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.urlInput {
+  flex: 1 1 240px;
+  min-width: 0;
+  font-size: 14px;
+  min-height: 40px;
+  padding: 8px 12px;
+}
+.copyStatus {
+  font-size: 13px;
+  color: var(--muted);
+}
+.linksBlock {
+  display: grid;
+  gap: 10px;
+}
+.subTitle {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.hint {
+  color: var(--muted);
+  font-size: 14px;
+}
+.linkList {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+.linkItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.linkMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.linkDate {
+  font-size: 13px;
+  color: var(--muted);
+}
+.activeBadge {
+  border-color: color-mix(in srgb, var(--success) 40%, transparent);
+  background: color-mix(in srgb, var(--success) 12%, var(--surface));
+  color: var(--success);
+}
+.inactiveBadge {
+  border-color: var(--line);
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.calendarBlock {
+  display: grid;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.calendarList {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.calendarItem {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 14px;
+}
+.calendarText {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.calendarLink {
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.calendarLink:hover {
+  text-decoration: underline;
+}

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isValidIsoDate } from "./ics";
 
 export const emailSchema = z
   .string()
@@ -105,5 +106,64 @@ export const letterSummarySchema = z.object({
   language: z.string(),
 });
 
+export const deadlineDateSchema = z
+  .string()
+  .trim()
+  .refine((value) => isValidIsoDate(value), {
+    message: "Enter a valid date in YYYY-MM-DD format.",
+  });
+
+export const deadlineCreateSchema = z.object({
+  title: z
+    .string()
+    .trim()
+    .min(1, "Enter a deadline title.")
+    .max(140, "Title must be 140 characters or fewer."),
+  date: deadlineDateSchema,
+  timeText: z
+    .string()
+    .trim()
+    .max(80, "Time text must be 80 characters or fewer.")
+    .optional()
+    .nullable(),
+  letterId: z
+    .string()
+    .trim()
+    .max(100, "Letter reference is too long.")
+    .optional()
+    .nullable(),
+});
+
+export const deadlineUpdateSchema = z.object({
+  title: z
+    .string()
+    .trim()
+    .min(1, "Enter a deadline title.")
+    .max(140, "Title must be 140 characters or fewer.")
+    .optional(),
+  date: deadlineDateSchema.optional(),
+  timeText: z
+    .string()
+    .trim()
+    .max(80, "Time text must be 80 characters or fewer.")
+    .nullable()
+    .optional(),
+  done: z.boolean().optional(),
+});
+
+export const inviteCreateSchema = z.object({
+  email: emailSchema,
+});
+
+export const inviteAcceptSchema = z.object({
+  token: z
+    .string()
+    .trim()
+    .min(1, "Enter a valid invite link.")
+    .max(256, "Enter a valid invite link."),
+});
+
 export type SignupInput = z.infer<typeof signupSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
+export type DeadlineCreateInput = z.infer<typeof deadlineCreateSchema>;
+export type DeadlineUpdateInput = z.infer<typeof deadlineUpdateSchema>;
