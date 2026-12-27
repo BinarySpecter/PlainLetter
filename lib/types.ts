@@ -164,6 +164,16 @@ export interface EmailMessage {
   error?: string | null;
 }
 
+export interface ResetRecord {
+  id: string;
+  tokenHash: string;
+  userId: string;
+  email: string;
+  createdAt: string;
+  expiresAt: string;
+  usedAt?: string | null;
+}
+
 export interface DeletionEvent {
   id: string;
   at: string;
@@ -182,7 +192,8 @@ export type CollectionName =
   | "shareLinks"
   | "invites"
   | "emails"
-  | "deletions";
+  | "deletions"
+  | "resets";
 
 export interface PublicUser {
   id: string;

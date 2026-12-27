@@ -1,0 +1,176 @@
+.wrap {
+  display: grid;
+  gap: 24px;
+}
+.currentHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+}
+.planName {
+  margin-top: 8px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.detailGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px 20px;
+  margin-top: 22px;
+}
+.detailItem {
+  display: grid;
+  gap: 3px;
+}
+.label {
+  font-size: 12.5px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.value {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.ownerNote {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.planCard {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+}
+.planCardFeatured {
+  border-color: color-mix(in srgb, var(--accent-deep) 35%, var(--line));
+  background: linear-gradient(180deg, var(--accent-soft), var(--surface) 55%);
+}
+.planTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.price {
+  margin-top: 6px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.priceAlt {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.priceUnit {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.featureList {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.featureList li {
+  position: relative;
+  padding-left: 20px;
+}
+.featureList li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.58em;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--accent-deep);
+}
+.foundingNote {
+  padding: 10px 12px;
+  border-radius: var(--radius-input);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.betaNote {
+  padding: 14px 16px;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--line);
+  background: var(--bg-warm);
+  color: var(--ink);
+  font-size: 14.5px;
+}
+.demoBox {
+  display: grid;
+  gap: 8px;
+  padding: 20px;
+  border-radius: var(--radius-card);
+  border: 1px solid color-mix(in srgb, var(--accent-deep) 30%, var(--line));
+  background: var(--accent-soft);
+  color: var(--muted);
+  font-size: 14.5px;
+}
+.noteTitle {
+  color: var(--accent-deep);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.notice {
+  padding: 12px 16px;
+  border-radius: var(--radius-input);
+  border: 1px solid color-mix(in srgb, var(--accent-deep) 30%, var(--line));
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-size: 14.5px;
+  font-weight: 650;
+}
+.error {
+  padding: 12px 16px;
+  border-radius: var(--radius-input);
+  border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);
+  background: color-mix(in srgb, var(--error) 10%, var(--surface));
+  color: var(--error);
+  font-size: 14px;
+  font-weight: 600;
+}
+@media (max-width: 720px) {
+  .plans {
+    grid-template-columns: 1fr;
+  }
+}
