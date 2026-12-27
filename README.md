@@ -209,7 +209,10 @@ Each major piece was merged in its own PR so the owner can audit the history:
 | [#2](https://github.com/BinarySpecter/PlainLetter/pull/2) | `d7e482a` | Letter pipeline: upload, extraction, AI analysis, summary, dashboard |
 | [#3](https://github.com/BinarySpecter/PlainLetter/pull/3) | `1f726b3` | Deadlines, calendar, family workspace, invites, and share links |
 | [#4](https://github.com/BinarySpecter/PlainLetter/pull/4) | `f932f1a` | Billing, reminders, email outbox, account privacy, password reset |
-| [#5](https://github.com/BinarySpecter/PlainLetter/pull/5) | this PR | Integration: wire landing to app, deployment config, docs, end-to-end tests |
+| [#5](https://github.com/BinarySpecter/PlainLetter/pull/5) | `f816553` | Integration: wire landing to app, deployment config, docs, end-to-end tests |
+| [#6](https://github.com/BinarySpecter/PlainLetter/pull/6) | `40e2873` | Fix: bypass Vercel Blob CDN cache for immediate consistency |
+
+Production E2E against https://plainletter-blond.vercel.app passes 111 of 111 checks with the connected private Vercel Blob store.
 
 ---
 
